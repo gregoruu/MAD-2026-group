@@ -37,10 +37,10 @@ class SavedMoviesScreenTest {
     compose.onAllNodesWithText("1").assertCountEquals(3)
     compose.onNodeWithText(liked.title).assertIsDisplayed()
     compose.onNodeWithText(later.title).assertDoesNotExist()
-    compose.onNode(hasText("Watch Later") and isSelectable()).performClick()
+    compose.onNode(hasText("Watch Later") and isSelectable()).performScrollTo().performClick()
     compose.onNodeWithText(later.title).assertIsDisplayed()
     compose.onNodeWithText(liked.title).assertDoesNotExist()
-    compose.onNode(hasText("Watched") and isSelectable()).performClick()
+    compose.onNode(hasText("Watched") and isSelectable()).performScrollTo().performClick()
     compose.onNodeWithText(watched.title).assertIsDisplayed()
     compose.onNodeWithText(later.title).assertDoesNotExist()
   }
@@ -81,11 +81,11 @@ class SavedMoviesScreenTest {
         )
       }
     }
-    compose.onNode(hasText("Watch Later") and isSelectable()).performClick()
+    compose.onNode(hasText("Watch Later") and isSelectable()).performScrollTo().performClick()
     compose.onNodeWithText("Mark Watched").performClick()
     compose.onNodeWithText("Your Watch Later list is empty.").assertIsDisplayed()
     compose.onNode(hasText("Watch Later") and isSelectable()).assert(hasText("0"))
-    compose.onNode(hasText("Watched") and isSelectable()).assert(hasText("1")).performClick()
+    compose.onNode(hasText("Watched") and isSelectable()).assert(hasText("1")).performScrollTo().performClick()
     compose.onNodeWithText(later.title).performClick()
     compose.runOnIdle { assertEquals(later.id, opened) }
   }
@@ -102,7 +102,7 @@ class SavedMoviesScreenTest {
         )
       }
     }
-    compose.onNode(hasText("Watch Later") and isSelectable()).performClick()
+    compose.onNode(hasText("Watch Later") and isSelectable()).performScrollTo().performClick()
     compose.onNodeWithContentDescription("Remove Later movie from Watch Later").performClick()
     compose.runOnIdle {
       assertEquals(Triple(later, MovieListType.WATCH_LATER, false), removal)
@@ -120,7 +120,7 @@ class SavedMoviesScreenTest {
         )
       }
     }
-    compose.onNode(hasText("Watch Later") and isSelectable()).performClick()
+    compose.onNode(hasText("Watch Later") and isSelectable()).performScrollTo().performClick()
     compose.onNodeWithText("Mark Watched").assertIsNotEnabled()
     compose.onNodeWithContentDescription("Remove Later movie from Watch Later").assertIsNotEnabled()
   }
@@ -137,9 +137,9 @@ class SavedMoviesScreenTest {
       }
     }
     compose.onNodeWithText("You have not liked any movies yet.").assertIsDisplayed()
-    compose.onNode(hasText("Watch Later") and isSelectable()).performClick()
+    compose.onNode(hasText("Watch Later") and isSelectable()).performScrollTo().performClick()
     compose.onNodeWithText("Your Watch Later list is empty.").assertIsDisplayed()
-    compose.onNode(hasText("Watched") and isSelectable()).performClick()
+    compose.onNode(hasText("Watched") and isSelectable()).performScrollTo().performClick()
     compose.onNodeWithText("You have not marked any movies as watched yet.").assertIsDisplayed()
     compose.onNodeWithContentDescription("About").performClick()
     compose.runOnIdle { assertTrue(aboutOpened) }
@@ -176,7 +176,7 @@ class SavedMoviesScreenTest {
         )
       }
     }
-    compose.onNode(hasText("Watched") and isSelectable()).performClick()
+    compose.onNode(hasText("Watched") and isSelectable()).performScrollTo().performClick()
     restoration.emulateSavedInstanceStateRestore()
     compose.onNode(hasText("Watched") and isSelectable()).assertIsSelected()
     compose.onNodeWithText(watched.title).assertIsDisplayed()

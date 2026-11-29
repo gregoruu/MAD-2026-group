@@ -1,5 +1,13 @@
 package ee.movara.app.ui.movies
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -9,6 +17,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.LayoutDirection
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -58,30 +73,7 @@ fun SavedMoviesScreen(
           Icon(painterResource(R.drawable.ic_ui_info), contentDescription = stringResource(R.string.about_title))
         }
       }
-      SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        MovieListType.entries.forEachIndexed { index, type ->
-          SegmentedButton(
-            selected = selected == type,
-            onClick = { selected = type },
-            icon = {},
-            shape = SegmentedButtonDefaults.itemShape(index, MovieListType.entries.size, RoundedCornerShape(8.dp)),
-            modifier = Modifier.heightIn(min = 48.dp),
-            colors = SegmentedButtonDefaults.colors(
-              activeContainerColor = MovaraGold,
-              activeContentColor = MovaraBackground,
-              inactiveContainerColor = MovaraSurface,
-              inactiveContentColor = MovaraTextSecondary,
-              activeBorderColor = MovaraGold,
-              inactiveBorderColor = MovaraBorder
-            )
-          ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-              Text(type.label, style = MaterialTheme.typography.labelSmall)
-              Text(if (state.isLoading) "…" else "${state.lists.movies(type).size}", style = MaterialTheme.typography.labelSmall)
-            }
-          }
-        }
-      }
+      SavedMoviesTabs(state, selected) { selected = it }
       val movies = state.lists.movies(selected)
       // Each tab retains its own scroll position, including after opening movie details.
       tabStates.SaveableStateProvider(selected.name) {
@@ -138,6 +130,78 @@ fun SavedMoviesScreen(
             }
           }
         }
+      }
+    }
+  }
+}
+
+@Composable
+internal fun SavedMoviesTabs(
+  state: MovieListsUiState,
+  selected: MovieListType,
+  onSelect: (MovieListType) -> Unit
+) {
+  val scroll = rememberScrollState()
+  val scope = rememberCoroutineScope()
+  val requesters = remember { MovieListType.entries.associateWith { BringIntoViewRequester() } }
+  // Also reveal a restored selection and keep it visible after a size/count change.
+  LaunchedEffect(selected, scroll.maxValue) {
+    requesters.getValue(selected).bringIntoView()
+  }
+  Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(
+      Modifier.testTag("saved_movies_tabs").fillMaxWidth()
+        .horizontalScroll(scroll).selectableGroup().height(IntrinsicSize.Min),
+      horizontalArrangement = Arrangement.SpaceEvenly
+    ) {
+      MovieListType.entries.forEachIndexed { index, type ->
+        val active = selected == type
+        Surface(
+          modifier = Modifier.bringIntoViewRequester(requesters.getValue(type))
+            .fillMaxHeight().sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .selectable(
+              selected = active,
+              role = Role.Tab,
+              onClick = {
+                onSelect(type)
+                scope.launch { requesters.getValue(type).bringIntoView() }
+              }
+            ),
+          shape = SegmentedButtonDefaults.itemShape(index, MovieListType.entries.size, RoundedCornerShape(8.dp)),
+          color = if (active) MovaraGold else MovaraSurface,
+          contentColor = if (active) MovaraBackground else MovaraTextSecondary,
+          border = BorderStroke(1.dp, if (active) MovaraGold else MovaraBorder)
+        ) {
+          Column(
+            Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+          ) {
+            Text(type.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false)
+            Text(
+              if (state.isLoading) "…" else "${state.lists.movies(type).size}",
+              style = MaterialTheme.typography.labelSmall,
+              maxLines = 1,
+              softWrap = false
+            )
+          }
+        }
+      }
+    }
+    if (scroll.maxValue > 0) {
+      // A persistent track and thumb reveal overflow even when the next tab is offscreen.
+      Canvas(Modifier.testTag("saved_movies_tabs_scrollbar").fillMaxWidth().height(4.dp)) {
+        val total = scroll.viewportSize + scroll.maxValue
+        val thumbWidth = size.width * scroll.viewportSize / total
+        val fraction = scroll.value.toFloat() / scroll.maxValue
+        val position = if (layoutDirection == LayoutDirection.Rtl) 1f - fraction else fraction
+        drawRoundRect(MovaraBorder, cornerRadius = CornerRadius(size.height / 2))
+        drawRoundRect(
+          MovaraGold,
+          topLeft = Offset((size.width - thumbWidth) * position, 0f),
+          size = Size(thumbWidth, size.height),
+          cornerRadius = CornerRadius(size.height / 2)
+        )
       }
     }
   }
