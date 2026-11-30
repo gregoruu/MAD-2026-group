@@ -101,7 +101,12 @@ class MovaraDatabaseTest {
     @Test
     fun savedMovieSurvivesDatabaseReopening() = runBlocking {
         val name = "room-test-${System.nanoTime()}.db"
-        val expected = movie(603, MovieListType.LIKED, 100L)
+        val original = movie(603, MovieListType.LIKED, 100L)
+        val updated = original.copy(title = "Amélie: 'updated'", posterPath = "/poster.jpg", year = 2001)
+        val watched = movie(603, MovieListType.WATCHED, 200L)
+        val watchLater = movie(550, MovieListType.WATCH_LATER, 300L)
+        val removed = movie(999, MovieListType.LIKED, 400L)
+        val expected = listOf(watchLater, watched, updated)
 
         try {
             val firstDatabase = Room.databaseBuilder(
@@ -111,25 +116,33 @@ class MovaraDatabaseTest {
             ).build()
 
             try {
-                firstDatabase.savedMovieDao().upsert(expected)
+                val dao = firstDatabase.savedMovieDao()
+                for (entry in listOf(original, watched, watchLater, removed)) {
+                    dao.upsert(entry)
+                }
+                dao.upsert(updated)
+                dao.remove(removed.tmdbId, removed.listType)
             } finally {
                 firstDatabase.close()
             }
 
-            val reopenedDatabase = Room.databaseBuilder(
-                context,
-                MovaraDatabase::class.java,
-                name
-            ).build()
+            repeat(2) {
+                val reopenedDatabase = Room.databaseBuilder(
+                    context,
+                    MovaraDatabase::class.java,
+                    name
+                ).build()
 
-            try {
-                val actual = reopenedDatabase.savedMovieDao()
-                    .observeMovies(MovieListType.LIKED)
-                    .first()
-
-                assertEquals(listOf(expected), actual)
-            } finally {
-                reopenedDatabase.close()
+                try {
+                    val dao = reopenedDatabase.savedMovieDao()
+                    assertEquals(expected, dao.observeAllMovies().first())
+                    for (type in MovieListType.entries) {
+                        assertEquals(1, dao.observeCount(type).first())
+                    }
+                    assertEquals(false, dao.observeMembership(removed.tmdbId, removed.listType).first())
+                } finally {
+                    reopenedDatabase.close()
+                }
             }
         } finally {
             context.deleteDatabase(name)

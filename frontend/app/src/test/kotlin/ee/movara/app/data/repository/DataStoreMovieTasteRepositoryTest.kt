@@ -257,6 +257,85 @@ class DataStoreMovieTasteRepositoryTest {
     }
   }
 
+  @Test
+  fun editedPreferencesAndRemovedRatingSurviveReopening() = runTest {
+    val file = storeFile()
+    val original = openStore(file)
+    val edited = MovieTastePreferences(
+      genreIds = setOf(18),
+      favouriteMovieIds = setOf(550),
+      favouriteTitles = mapOf(550 to "Fight Club: café edition")
+    )
+    try {
+      original.repository.savePreferences(MovieTastePreferences(
+        setOf(28, 878), setOf(603), 8, favouriteTitles = mapOf(603 to "The Matrix")
+      ))
+      original.repository.savePreferences(edited)
+    } finally {
+      original.job.cancelAndJoin()
+    }
+
+    val reopened = openStore(file)
+    try {
+      // A late skip after restart must not discard the edited, completed profile.
+      reopened.repository.skipOnboarding()
+      assertEquals(
+        MovieTasteProfile(edited, OnboardingStatus.COMPLETED),
+        reopened.repository.profile.first()
+      )
+    } finally {
+      reopened.job.cancelAndJoin()
+    }
+  }
+
+  @Test
+  fun corruptPreferencesFileReportsAnErrorWithoutReplacingItsContents() = runTest {
+    val file = storeFile()
+    // Truncated protobuf: a five-byte field with only one byte of payload.
+    val corruptBytes = byteArrayOf(0x0A, 0x05, 0x01)
+    file.writeBytes(corruptBytes)
+
+    repeat(2) {
+      val fixture = openStore(file)
+      try {
+        try {
+          fixture.repository.profile.first()
+          fail("Expected an unreadable file to be reported as corruption")
+        } catch (_: CorruptionException) {
+          // A new store must not silently replace unreadable data with defaults.
+        }
+      } finally {
+        fixture.job.cancelAndJoin()
+      }
+      assertArrayEquals(corruptBytes, file.readBytes())
+    }
+  }
+
+  @Test
+  fun unknownOnboardingStatusIsReportedWithoutDiscardingStoredPreferences() = runTest {
+    val fixture = openStore()
+    try {
+      fixture.repository.savePreferences(MovieTastePreferences(
+        genreIds = setOf(28), favouriteMovieIds = setOf(603), minimumRating = 7
+      ))
+      fixture.store.edit {
+        it[stringPreferencesKey("onboarding_status")] = "UNKNOWN_STATUS"
+      }
+      val before = fixture.store.data.first()
+
+      try {
+        fixture.repository.profile.first()
+        fail("Expected an unknown onboarding status to be reported")
+      } catch (_: CorruptionException) {
+        // Keep the original preferences available for recovery.
+      }
+
+      assertEquals(before, fixture.store.data.first())
+    } finally {
+      fixture.job.cancelAndJoin()
+    }
+  }
+
   private fun storeFile() = File(temporaryFolder.newFolder(), "taste.preferences_pb")
 
   private fun TestScope.openStore(file: File = storeFile()): Fixture {
