@@ -382,3 +382,90 @@ save films from Movie Details, then reopen My Movies in airplane mode. Verify th
 list order, Watch Later actions and Undo, and that opening a film and returning
 preserves the tab and scroll position. Repeat at 700 dp width and with larger text.
 
+## Local storage and database migration (#115)
+
+The storage checks use the existing JUnit4 and coroutines test setup. DataStore
+tests run on the JVM with real temporary files and Okio storage, including on
+Windows. Room tests run against Android SQLite on a device or emulator. Network
+responses in the Room repository tests come from a fake API; no TMDB access is
+needed.
+
+| Requirement | Automated coverage |
+| --- | --- |
+| Saved movies persist | `MovaraDatabaseTest` closes and reopens a file-backed database twice, checking all three lists, shared memberships, updated metadata, nullable fields and deleted entries. |
+| Preferences and onboarding persist | `DataStoreMovieTasteRepositoryTest` recreates the store from the same file for completed and skipped onboarding, and for edited preferences with a removed rating limit. |
+| Migration 1 → 2 preserves data | `MovieRepositoryRoomTest.migrationFromExportedVersionOnePreservesAllSavedLists` creates v1 from the committed schema, inserts six rows, runs the production migration and lets Room validate v2. It checks every saved field and list order, writes to the new cache, then reopens v2 and checks both saved movies and cache. |
+| Storage failures preserve consistency | Room tests inject SQLite trigger failures to verify transaction rollback, failed deletion without data loss, and successful retry. DataStore tests check invalid stored values and a truncated protobuf file without silently resetting or overwriting the data. |
+
+Run the focused DataStore checks from the repository root:
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests "ee.movara.app.data.repository.DataStoreMovieTasteRepositoryTest"
+```
+
+With a booted Android device or emulator, run the focused Room checks:
+
+```powershell
+.\gradlew.bat :app:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=ee.movara.app.data.local.MovaraDatabaseTest,ee.movara.app.data.repository.MovieRepositoryRoomTest"
+```
+
+Run the complete local unit suite and compile the Android test APK with:
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebugAndroidTest
+```
+
+### Process restart check
+
+Closing and reopening storage verifies disk persistence, but does not itself kill
+the application process. Check the actual app restart separately:
+
+1. On a test installation, complete onboarding with recognisable genre, favourite
+   movie and rating selections.
+2. Save films in Liked, Watch Later and Watched. Put one film in both Liked and
+   Watched, then remove a different film and note the resulting lists and counts.
+3. Force-stop the app using Android Settings or
+   `adb shell am force-stop ee.movara.app`, then open it from the launcher.
+4. Verify onboarding is not shown, saved films and counts match, removed films
+   remain absent, and editing preferences shows the saved selections.
+5. Remove the rating limit, save the edited preferences, and repeat the restart.
+   Verify the old rating does not return.
+6. For the skipped-onboarding path, use a separate fresh test installation, skip
+   onboarding, restart and verify onboarding is not shown again.
+
+Use `ee.movara.app.staging` instead for the staging variant. Do not clear app
+data or uninstall between persistence checks: both operations intentionally
+remove local data. Record automated results and process restart results
+separately.
+
+### Verification recorded on 2026-11-30
+
+Automated checks passed:
+
+- The focused DataStore suite, including edited preferences after reopening,
+  unknown onboarding status and a truncated file that remains unchanged.
+- The complete local debug unit suite and Android test APK compilation:
+  `:app:testDebugUnitTest :app:assembleDebugAndroidTest`.
+- All 11 focused Room tests on the Pixel 6 emulator running Android 14, including
+  the production migration from the exported v1 schema and SQLite failure tests.
+
+The manual process restart check used the debug app and
+`adb shell am force-stop ee.movara.app` followed by launching MainActivity.
+Application data was not cleared between checks:
+
+- Skipping onboarding survived a process restart without showing onboarding again.
+- After opening Your taste, Action, Inception and a 7+ minimum rating were saved.
+  Following subsequent process restarts, the editor still showed all three values
+  and onboarding did not reappear.
+- Minority Report persisted in Liked and The Darkest Minds persisted in Watch
+  Later, with counts of 1, 1 and 0 for Liked, Watch Later and Watched.
+- Marking The Darkest Minds as watched survived another restart: it appeared in
+  Watched, Minority Report remained in Liked and Watch Later stayed empty. Counts
+  were 1, 0 and 1.
+- Changing the rating to No minimum survived another restart. Action and Inception
+  remained selected, and the old 7+ limit was not restored.
+
+Shared memberships and explicit saved-row deletion across reopening are covered
+by the automated Room checks. The manual run used the skip-then-edit path;
+first-launch completion is covered by the DataStore tests. No production code,
+database schema, dependencies or Gradle configuration changes were needed.

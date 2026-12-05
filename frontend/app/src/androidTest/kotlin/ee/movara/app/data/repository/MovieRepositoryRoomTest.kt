@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import ee.movara.app.data.local.MovaraDatabase
 import ee.movara.app.data.local.MovieListType
+import ee.movara.app.data.local.SavedMovieEntity
 import ee.movara.app.data.remote.tmdbJson
 import ee.movara.app.domain.model.Movie
 import ee.movara.app.domain.model.MovieLists
@@ -298,8 +299,48 @@ class MovieRepositoryRoomTest {
   }
 
   @Test
+  fun failedDeletionPreservesSavedListsAndCanBeRetried() = runBlocking(Dispatchers.IO) {
+    val db = Room.inMemoryDatabaseBuilder(context, MovaraDatabase::class.java).build()
+    try {
+      val repository = repository(FakeTmdbApiService(), db)
+      val movie = Movie(603, "The Matrix", "/matrix.jpg", 1999)
+      for (list in listOf(MovieListType.LIKED, MovieListType.WATCHED)) {
+        assertTrue(repository.saveMovie(movie, list) is RepositoryResult.Success)
+      }
+      val before = (repository.observeLists().first() as RepositoryResult.Success).data
+      db.openHelper.writableDatabase.execSQL("""
+        CREATE TRIGGER reject_liked_removal BEFORE DELETE ON saved_movie
+        WHEN OLD.listType = 'LIKED'
+        BEGIN SELECT RAISE(ABORT, 'test failure'); END
+      """.trimIndent())
+
+      val failure = repository.removeMovie(movie.id, MovieListType.LIKED) as RepositoryResult.Error
+      assertEquals(ErrorCategory.DATABASE, failure.category)
+      assertEquals(before, (repository.observeLists().first() as RepositoryResult.Success).data)
+
+      db.openHelper.writableDatabase.execSQL("DROP TRIGGER reject_liked_removal")
+      assertTrue(repository.removeMovie(movie.id, MovieListType.LIKED) is RepositoryResult.Success)
+      val after = (repository.observeLists().first() as RepositoryResult.Success).data
+      assertTrue(after.liked.isEmpty())
+      assertEquals(before.watched, after.watched)
+      assertEquals(before.watchLater, after.watchLater)
+    } finally {
+      db.close()
+    }
+  }
+
+  @Test
   fun migrationFromExportedVersionOnePreservesAllSavedLists() = runBlocking(Dispatchers.IO) {
     val name = "repository-migration-${System.nanoTime()}.db"
+    // Include shared memberships, nullable metadata, Unicode and distinct sort timestamps.
+    val expected = MovieListType.entries.flatMap { list ->
+      listOf(
+        SavedMovieEntity(603, "The Matrix", "/matrix.jpg", 1999, list, 123L),
+        SavedMovieEntity(550, "Amélie: 'café edition'", null, null, list, 456L)
+      )
+    }
+    fun open() = Room.databaseBuilder(context, MovaraDatabase::class.java, name)
+      .addMigrations(MovaraDatabase.MIGRATION_1_2).build()
     try {
       // Build the actual committed v1 schema, including its Room identity and indices.
       val assetContext = InstrumentationRegistry.getInstrumentation().context
@@ -318,34 +359,43 @@ class MovieRepositoryRoomTest {
         }
         val setup = schema.getJSONArray("setupQueries")
         for (i in 0 until setup.length()) old.execSQL(setup.getString(i))
-        for (list in MovieListType.entries) {
+        for (entry in expected) {
           old.execSQL(
             "INSERT INTO saved_movie (tmdbId, title, posterPath, year, listType, addedAt) VALUES (?, ?, ?, ?, ?, ?)",
-            arrayOf<Any>(603, "The Matrix", "/matrix.jpg", 1999, list.name, 123L)
+            arrayOf<Any?>(
+              entry.tmdbId, entry.title, entry.posterPath, entry.year, entry.listType.name, entry.addedAt
+            )
           )
         }
         old.version = 1
       }
       // Room opens v1, executes the production migration and validates the whole v2 schema.
-      val migrated = Room.databaseBuilder(context, MovaraDatabase::class.java, name)
-        .addMigrations(MovaraDatabase.MIGRATION_1_2).build()
+      val migrated = open()
+      val cachedDetails: ee.movara.app.data.local.TmdbCacheEntity
       try {
         val api = FakeTmdbApiService()
         val repository = repository(api, migrated)
         for (list in MovieListType.entries) {
           val entries = migrated.savedMovieDao().observeMovies(list).first()
-          assertEquals(1, entries.size)
-          assertEquals(603, entries.single().tmdbId)
-          assertEquals("The Matrix", entries.single().title)
-          assertEquals("/matrix.jpg", entries.single().posterPath)
-          assertEquals(1999, entries.single().year)
-          assertEquals(123L, entries.single().addedAt)
-          assertEquals(list, entries.single().listType)
+          assertEquals(expected.filter { it.listType == list }.sortedByDescending { it.addedAt }, entries)
+          assertEquals(2, migrated.savedMovieDao().observeCount(list).first())
         }
+        assertEquals(2, migrated.openHelper.writableDatabase.version)
+        assertNull(migrated.tmdbCacheDao().get("details:603"))
         assertTrue(repository.movieDetails(603) is RepositoryResult.Success)
-        assertNotNull(migrated.tmdbCacheDao().get("details:603"))
+        cachedDetails = requireNotNull(migrated.tmdbCacheDao().get("details:603"))
       } finally {
         migrated.close()
+      }
+
+      // Reopening v2 must retain both the migrated rows and newly written cache.
+      val reopened = open()
+      try {
+        assertEquals(expected.toSet(), reopened.savedMovieDao().observeAllMovies().first().toSet())
+        assertEquals(expected.size, reopened.savedMovieDao().observeAllMovies().first().size)
+        assertEquals(cachedDetails, reopened.tmdbCacheDao().get("details:603"))
+      } finally {
+        reopened.close()
       }
     } finally {
       context.deleteDatabase(name)
