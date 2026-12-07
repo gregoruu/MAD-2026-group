@@ -6,16 +6,24 @@
 **Branch:** `chore/122-verify-production-backend-and-tmdb-proxy`  
 **Production URL:** https://movara-tmdb-proxy-production.movara.workers.dev/  
 **Verified production version:** `fdb8cfd7-c447-42b6-8f94-52d58ce4f20a`  
-**Status:** Verification passed after production redeployment; ready for PR review.
+**Status:** Review findings addressed; stricter live verification is 33/34, with a combined-query sorting anomaly still open.
 
 ## Conclusion
 
 The production Worker answers all five application endpoints and successfully
-accesses TMDB using its server-side credential. After the contributor redeployed
-the current backend, the explicit live check passed **34/34 cases with exit code 0**
-on 2026-12-07, 17:57:30–17:57:33 UTC (19:57:30–19:57:33 Europe/Tallinn).
-Valid discovery sorting and filters work, and unsupported requests are rejected
-with the expected status and JSON error body.
+accesses TMDB using its server-side credential. After redeployment, the original
+assertions passed 34/34 at 17:57:30–17:57:33 UTC. Review then identified that
+standalone discovery sorting/filter checks and most error-message checks were too
+weak. The earlier success did not prove numeric sorting order.
+
+The revised assertions verify descending order, each filter's returned values,
+nonempty valid calendar dates, and exact parameter-specific errors.
+The latest run on 2026-12-07 at **18:43:23–18:43:25 UTC**
+(20:43:23–20:43:25 Europe/Tallinn) passed **33/34**, with exit code **1**.
+The combined filtered discovery response contains an ascending pair of ratings
+(`8.995` followed by `9`) despite `sort_by=vote_average.desc`. The two standalone
+sorting cases, individual filters and all exact error-message assertions passed.
+The remaining ordering anomaly is documented below and is not reported as a pass.
 
 The initial run at 13:49:57–13:49:59 UTC passed 26/34 cases. Production rejected
 discovery options already supported by the repository and used by onboarding and
@@ -109,7 +117,7 @@ The proxy's unknown-path 404 and TMDB's missing-movie 404 were distinguished by
 their JSON error bodies. Valid and invalid filter cases are both checked so that
 an old deployment rejecting every filter cannot appear to pass current validation.
 
-## Successful production retest
+## Production retest before assertion improvements
 
 The same 34-case script was run after redeployment, with the same 2026-12-07
 release cutoff. It passed **34/34**, failed **0**, and returned exit code **0**.
@@ -132,6 +140,65 @@ requests returned the expected 400/404/405 responses; POST included `Allow: GET`
 the nonexistent movie returned TMDB's 404 with `status_code=34`.
 The original unknown-parameter errors are gone for valid discovery filters.
 
+## Review findings and stricter verification
+
+Review changes are based on verification commit `9b8430d`; the Worker source and
+deployment configuration were not changed or redeployed for these improvements.
+
+1. Sorting checks now require at least two results and compare every adjacent
+   numeric `vote_count` or `vote_average` in descending order, permitting ties.
+   Values must be finite numbers. The combined discovery case also checks order.
+   Each individual filter checks every returned result against its requested bound.
+2. Both the individual and combined date-filter cases reject missing/empty dates,
+   require `YYYY-MM-DD`, and require a finite parsed date whose ISO round trip
+   matches the original value. This rejects normalized impossible dates such as
+   February 30 before applying the cutoff comparison.
+3. All 15 parameter-validation cases compare the exact error message, including
+   the intended parameter name and whether the cause is an invalid value, an
+   unsupported parameter, or a duplicate. The client API-key case explicitly checks
+   `api_key`, rather than the request's first parameter (`query`).
+
+An in-memory offline harness executed the actual case callbacks with controlled
+valid and invalid responses. All **35 assertion checks passed**, including
+inverted sorting, allowed ties, nonnumeric/infinite values, below-bound filters,
+empty/missing/impossible/future release dates, a valid leap date, and incorrect
+duplicate/unsupported-parameter error reasons. The harness made no network calls
+and was a one-off verification, not an additional committed test suite.
+
+The revised live script first ran at 18:40:52–18:40:54 UTC and reproduced the same
+33/34 outcome as the final run at 18:43:23–18:43:25 UTC. The final script validates
+the combined filters before checking its sort order, so its sorting failure does
+not mask an empty or invalid release date.
+
+| Latest live case group | Result |
+| --- | --- |
+| Combined discovery filters and descending ratings | **Failed:** HTTP 200 and all filter values valid, but numeric ratings are not descending. |
+| Standalone most-voted sorting | Passed; descending `vote_count`. |
+| Standalone highest-rated sorting | Passed; descending `vote_average`. |
+| Individual rating, vote-count and date filters | All passed with value checks. |
+| Parameter validation | All 15 passed with exact messages. |
+| Remaining endpoint/path/method/upstream-error checks | All passed. |
+| Total | **33 passed, 1 failed, exit code 1.** |
+
+A separate request to the same combined-query URL confirmed the ordering in the
+response. Relevant adjacent entries were:
+
+| Position (1-based) | Movie | ID | Rating | Votes | Release date |
+| --- | --- | --- | --- | --- | --- |
+| 5 | Rite Here Rite Now | 1203397 | 8.995 | 101 | 2024-06-20 |
+| 6 | El Cementerio de los Elefantes | 373001 | 9.0 | 112 | 2009-08-24 |
+
+The proxy source forwards the query to a fixed TMDB origin and streams its response
+without sorting the results. An upstream ordering/index consistency issue is a
+possible explanation, but it has not been established by a direct authenticated
+TMDB comparison. See the [TMDB Discover reference](https://developer.themoviedb.org/reference/discover-movie)
+for the sort/filter API. No tolerance, rounding or local result sorting was added
+to turn this observation into a passing assertion. The check covers ordering
+within the returned page; it does not prove ordering across multiple pages.
+
+The discrepancy must be investigated or explicitly documented as an accepted
+upstream limitation during review before claiming all current checks pass.
+
 ## Android release configuration and automated checks
 
 `frontend/app/build.gradle.kts` assigns the supplied production HTTPS URL to
@@ -144,14 +211,16 @@ no HTTP log lines.
 The existing Retrofit `TmdbApiService.discoverMovies` sends the new rating, vote
 count, date and sorting options. The API documentation describes their use in
 onboarding's familiar-movie selection and Home discovery. The initial production
-mismatch affected supported application requests; the successful post-deployment
-retest verifies those options as well as basic endpoint availability.
+mismatch affected supported application requests. Redeployment resolved the
+allowlist mismatch; the stricter review checks separately exposed the ordering
+discrepancy documented above.
 
 | Check run on 2026-12-07 | Result |
 | --- | --- |
 | `npm test` in backend | Passed, 20 tests. Includes missing-secret 500, upstream-unavailable 502, current filter validation, and no upstream fetch on rejected requests. |
 | `npm run typecheck` in backend | Passed. |
-| Explicit production verification script | Initial: 26/34 passed. **After redeployment: 34/34 passed, exit code 0.** |
+| Explicit production verification script | Initial: 26/34. After redeployment with original assertions: 34/34. **After review improvements: 33/34, exit code 1; combined-query order mismatch.** |
+| Offline verification of revised assertion callbacks | Passed, 35 controlled-response checks; no network calls. |
 | Release live API tests and release security configuration tests | Passed; Gradle BUILD SUCCESSFUL. Existing live tests cover Search, Trending and Details; they do not cover Discover. |
 | `git diff --check` | Passed for tracked edits at verification time. |
 
@@ -176,9 +245,12 @@ Ordinary `npm test` remains offline and CI does not run the script.
 
 ## Completion and handoff
 
-The production redeployment and all 34 live checks have passed. The release
-configuration, automated tests, secret evidence, active version and deployment
-timestamp are documented above. No local proxy source correction was required.
+The production allowlist mismatch was resolved by redeployment. All three review
+findings in the verification script have been addressed. The stricter checks
+now leave one live ordering anomaly open (33/34 passed), so the previous 34/34
+result must not be used as evidence that the revised script passes.
+Release configuration, earlier automated tests, secret evidence and deployment
+metadata are recorded above. No proxy source change was made.
 
 The initial deployment attempt selected the contributor's personal Cloudflare
 account and prompted to register a new workers.dev subdomain. Reauthorizing
@@ -187,9 +259,10 @@ Wrangler for the project account and explicitly selecting
 selection issue; the existing production URL was retained. Future deployments
 should verify the target account before proceeding.
 
-The remaining repository steps belong to the contributor: review the diff,
-stage/commit/push the verification files, and open the PR with `Closes #122`.
-The PR requires another contributor's approval under the contribution rules.
+The contributor can review, stage/commit/push the two review-fix files and update
+the PR. Resolve or explicitly disposition the observed ordering discrepancy before
+claiming #122 complete. The PR requires another contributor's approval under the
+contribution rules.
 
 The contributor performed the Cloudflare deployment. The assistant performed
 read-only production checks and edited the verification script/documentation;
