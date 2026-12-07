@@ -52,6 +52,25 @@ npm run typecheck
 
 The tests replace `fetch` with a mock, so they never call TMDB and need no key.
 
+### Live production verification (#122)
+
+From the repository root, with Node.js 22 and internet access:
+
+```powershell
+node backend/scripts/verify-production.mjs
+```
+
+This opt-in script calls the production Worker directly, without a client API key.
+It checks all five endpoints, discovery options used by onboarding and Home,
+response content, rejected requests and an upstream missing-resource response.
+Each case prints JSON with its expected/actual status and result; any failure
+sets a nonzero exit code. Requests run sequentially with a 15-second timeout and
+consume live request quota. This is separate from `npm test` and is not run by CI.
+
+Deployment/secret evidence, recorded results and outstanding actions are in
+[the production verification report](../docs/production-backend-verification-122.md).
+
+
 ## 3. Run the Worker locally
 
 Copy `.dev.vars.example` to `.dev.vars` and put your own TMDB key in it:
