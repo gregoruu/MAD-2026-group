@@ -1,8 +1,11 @@
 # Firebase Crashlytics verification (#124)
 
-**Date:** 2026-12-09  
-**Issue:** [Verify Firebase Crashlytics #124](https://github.com/gregoruu/MAD-2026-group/issues/124)  
-**Source baseline:** `9ce5e0b32c80f6b124b2d6174d6562c868d07ef5`, plus the [temporary test-button patch](evidence/crashlytics-124/test-code.patch).  
+**Date:** 2026-12-09
+
+**Issue:** [Verify Firebase Crashlytics #124](https://github.com/gregoruu/MAD-2026-group/issues/124)
+
+**Source baseline:** `9ce5e0b32c80f6b124b2d6174d6562c868d07ef5`, plus the [temporary test-button patch](evidence/crashlytics-124/test-code.patch).
+
 **Status:** Configuration and test-build deobfuscation verified. The selected candidate without the test button was built, installed, and tested with an ADB-induced crash; its exact mapping was uploaded and the Crashlytics reports backend returned HTTP 200. Final-event visibility in Firebase Console was not independently inspected by the agent.
 
 ## Results
