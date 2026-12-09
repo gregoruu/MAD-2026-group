@@ -23,6 +23,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -148,60 +151,77 @@ internal fun SavedMoviesTabs(
   LaunchedEffect(selected, scroll.maxValue) {
     requesters.getValue(selected).bringIntoView()
   }
-  Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    Row(
-      Modifier.testTag("saved_movies_tabs").fillMaxWidth()
-        .horizontalScroll(scroll).selectableGroup().height(IntrinsicSize.Min),
-      horizontalArrangement = Arrangement.SpaceEvenly
-    ) {
-      MovieListType.entries.forEachIndexed { index, type ->
-        val active = selected == type
-        Surface(
-          modifier = Modifier.bringIntoViewRequester(requesters.getValue(type))
-            .fillMaxHeight().sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-            .selectable(
-              selected = active,
-              role = Role.Tab,
-              onClick = {
-                onSelect(type)
-                scope.launch { requesters.getValue(type).bringIntoView() }
-              }
-            ),
-          shape = SegmentedButtonDefaults.itemShape(index, MovieListType.entries.size, RoundedCornerShape(8.dp)),
-          color = if (active) MovaraGold else MovaraSurface,
-          contentColor = if (active) MovaraBackground else MovaraTextSecondary,
-          border = BorderStroke(1.dp, if (active) MovaraGold else MovaraBorder)
-        ) {
-          Column(
-            Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+  val textMeasurer = rememberTextMeasurer()
+  val density = LocalDensity.current
+  val labelStyle = MaterialTheme.typography.labelSmall
+  // Keep whole words and counts readable at large font scales. Only scroll when
+  // even wrapping at word boundaries cannot fit three equal touch targets.
+  val minimumTabWidth = with(density) {
+    MovieListType.entries.flatMap { type ->
+      type.label.split(" ") + if (state.isLoading) "…" else state.lists.movies(type).size.toString()
+    }.maxOf { text ->
+      textMeasurer.measure(text, style = labelStyle, softWrap = false).size.width
+    }.toDp() + 8.dp
+  }.coerceAtLeast(48.dp)
+  BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val rowWidth = maxOf(maxWidth, minimumTabWidth * MovieListType.entries.size + 16.dp)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Row(
+        Modifier.testTag("saved_movies_tabs").fillMaxWidth()
+          .horizontalScroll(scroll).width(rowWidth).selectableGroup().height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        MovieListType.entries.forEach { type ->
+          val active = selected == type
+          Surface(
+            modifier = Modifier.weight(1f).bringIntoViewRequester(requesters.getValue(type))
+              .fillMaxHeight().sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+              .selectable(
+                selected = active,
+                role = Role.Tab,
+                onClick = {
+                  onSelect(type)
+                  scope.launch { requesters.getValue(type).bringIntoView() }
+                }
+              ),
+            shape = RoundedCornerShape(8.dp),
+            color = if (active) MovaraGold else MovaraSurface,
+            contentColor = if (active) MovaraBackground else MovaraTextSecondary,
+            border = BorderStroke(1.dp, if (active) MovaraGold else MovaraBorder)
           ) {
-            Text(type.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false)
-            Text(
-              if (state.isLoading) "…" else "${state.lists.movies(type).size}",
-              style = MaterialTheme.typography.labelSmall,
-              maxLines = 1,
-              softWrap = false
-            )
+            Column(
+              Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.SpaceBetween
+            ) {
+              Text(type.label, Modifier.fillMaxWidth(), style = labelStyle, maxLines = 2, textAlign = TextAlign.Center)
+              Text(
+                if (state.isLoading) "…" else state.lists.movies(type).size.toString(),
+                modifier = Modifier.fillMaxWidth(),
+                style = labelStyle,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                softWrap = false
+              )
+            }
           }
         }
       }
-    }
-    if (scroll.maxValue > 0) {
-      // A persistent track and thumb reveal overflow even when the next tab is offscreen.
-      Canvas(Modifier.testTag("saved_movies_tabs_scrollbar").fillMaxWidth().height(4.dp)) {
-        val total = scroll.viewportSize + scroll.maxValue
-        val thumbWidth = size.width * scroll.viewportSize / total
-        val fraction = scroll.value.toFloat() / scroll.maxValue
-        val position = if (layoutDirection == LayoutDirection.Rtl) 1f - fraction else fraction
-        drawRoundRect(MovaraBorder, cornerRadius = CornerRadius(size.height / 2))
-        drawRoundRect(
-          MovaraGold,
-          topLeft = Offset((size.width - thumbWidth) * position, 0f),
-          size = Size(thumbWidth, size.height),
-          cornerRadius = CornerRadius(size.height / 2)
-        )
+      if (scroll.maxValue > 0) {
+        // A persistent track and thumb reveal overflow even when the next tab is offscreen.
+        Canvas(Modifier.testTag("saved_movies_tabs_scrollbar").fillMaxWidth().height(4.dp)) {
+          val total = scroll.viewportSize + scroll.maxValue
+          val thumbWidth = size.width * scroll.viewportSize / total
+          val fraction = scroll.value.toFloat() / scroll.maxValue
+          val position = if (layoutDirection == LayoutDirection.Rtl) 1f - fraction else fraction
+          drawRoundRect(MovaraBorder, cornerRadius = CornerRadius(size.height / 2))
+          drawRoundRect(
+            MovaraGold,
+            topLeft = Offset((size.width - thumbWidth) * position, 0f),
+            size = Size(thumbWidth, size.height),
+            cornerRadius = CornerRadius(size.height / 2)
+          )
+        }
       }
     }
   }
