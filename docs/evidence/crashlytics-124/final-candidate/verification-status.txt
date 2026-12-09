@@ -1,0 +1,11 @@
+﻿Final candidate retained; installed APK hash matches before and after the crash test.
+APK SHA-256: 39AE71AD859AA6A4C9E3738EEEA64137C17E6C04A468DF2AE6283CC682FB7CB5
+Signature verified: PASS
+Temporary #124 button and crash message absent from APK DEX files: PASS
+Normal launch on Pixel_6 (Android 14 / API 34): PASS
+Final candidate mapping upload completed successfully without regenerating the mapping: PASS
+Controlled ADB crash recorded by Crashlytics: PASS
+Report enqueued to DataTransport: PASS
+Crashlytics reports backend returned HTTP 200: PASS
+Final-candidate event visual inspection in Firebase Console: not performed by agent
+Earlier test-build deobfuscation was visually verified from user-provided Firebase screenshots.
