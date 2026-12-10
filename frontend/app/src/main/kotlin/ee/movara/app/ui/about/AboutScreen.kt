@@ -23,6 +23,10 @@ import ee.movara.app.ui.theme.*
 
 //Displays information about Movara, team members, TMDB attribution and third-party licenses.
 
+// Public copy of docs/privacy-policy.md on the main branch.
+internal const val PRIVACY_POLICY_URL =
+    "https://github.com/gregoruu/MAD-2026-group/blob/main/docs/privacy-policy.md"
+
 @Composable
 fun AboutScreen(
     onBack: () -> Unit
@@ -132,6 +136,26 @@ fun AboutScreen(
         CreditLink(
             label = stringResource(R.string.about_tmdb_link),
             url = "https://www.themoviedb.org"
+        )
+
+        SectionDivider()
+
+        // Privacy Policy, also required for the Play Store listing.
+        SectionTitle(
+            stringResource(R.string.about_privacy_title)
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Text(
+            text = stringResource(R.string.about_privacy_summary),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MovaraTextSecondary
+        )
+
+        CreditLink(
+            label = stringResource(R.string.about_privacy_link),
+            url = PRIVACY_POLICY_URL
         )
 
         SectionDivider()

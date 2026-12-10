@@ -35,6 +35,11 @@
     <string name="about_tmdb_source">Movie information and artwork are provided by The Movie Database.</string>
     <string name="about_tmdb_link">The Movie Database</string>
 
+    <!-- Privacy -->
+    <string name="about_privacy_title">PRIVACY</string>
+    <string name="about_privacy_summary">Your movie lists and preferences stay on this device. Movara has no accounts, analytics or ads. Crash reports are sent to Firebase Crashlytics.</string>
+    <string name="about_privacy_link">Read the Privacy Policy</string>
+
     <!-- Team members -->
     <string name="about_team_title">TEAM MEMBERS</string>
     <string name="about_team_marten">Marten Tiisler</string>
