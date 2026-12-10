@@ -21,7 +21,8 @@ See [Contact](#contact) for how to reach us.
   movie IDs to **our proxy on Cloudflare**, which forwards them to
   **The Movie Database (TMDB)**. Movie posters are loaded **directly from TMDB**.
 - If the app crashes, a **crash report** is sent to **Firebase Crashlytics**
-  (Google). Crash reports are deleted after 90 days.
+  (Google). Firebase begins deleting crash reports and their associated
+  identifiers after 90 days.
 - Movara has **no analytics, no advertising and no tracking** across apps
   or websites. We do not sell your information.
 - Uninstalling the app or clearing its storage **deletes everything** Movara
@@ -104,8 +105,8 @@ complete lists or preferences.
 
 **Cloudflare** receives each request together with technical connection
 information, such as your IP address and the app's network request headers.
-Our proxy code does not log or store requests, and request logging is not
-enabled for it. Cloudflare may process connection information under its own
+Our proxy code does not log or store requests. Cloudflare may process
+connection information under its own
 [privacy policy](https://www.cloudflare.com/privacypolicy/), for example to
 operate and secure its network.
 
@@ -151,7 +152,8 @@ text or any account details. We do not attach a user ID or custom logs to
 crash reports.
 
 **How long it is kept:** Firebase Crashlytics keeps crash reports and their
-associated identifiers for **90 days**, after which they are removed.
+associated identifiers for **90 days**, after which it begins removing them
+from live and backup systems.
 
 Google processes this information on our behalf, as a data processor.
 It may be processed on Google's servers outside the European Union, under
@@ -184,7 +186,7 @@ We do not sell, rent or share your information for advertising.
 | Movie preferences | Until you change them or delete the app's data |
 | Saved movie information, including previous searches | Until you delete the app's data |
 | Image cache | Until replaced by newer images, cleared by Android or deleted with the app's data |
-| Crash reports | 90 days |
+| Crash reports and associated identifiers | Removal from live and backup systems begins after 90 days |
 | Requests to Cloudflare and TMDB | Movara does not store them. Cloudflare and TMDB handle them under their own policies |
 
 ## How to delete your information
@@ -203,8 +205,9 @@ We keep no copy of your lists or preferences, so deleted information cannot be
 recovered.
 
 Crash reports do not contain your name or other account details, so we usually
-cannot tell which reports came from your device. They are deleted automatically
-after 90 days.
+cannot tell which reports came from your device. Firebase automatically begins
+removing crash reports and their associated identifiers from live and backup
+systems after 90 days.
 
 ## Legal basis
 
