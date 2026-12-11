@@ -1,0 +1,16 @@
+﻿Issue #124 - Step 2 verification
+Verified at: 2026-12-09T18:17:40.4112064+02:00
+Git HEAD: 9ce5e0b32c80f6b124b2d6174d6562c868d07ef5
+
+
+Variant Package               CollectionEnabled FirebaseInitializer CrashlyticsSDK Result
+------- -------               ----------------- ------------------- -------------- ------
+debug   ee.movara.app         false                           False absent         PASS
+staging ee.movara.app.staging true                             True 21.1.0         PASS
+release ee.movara.app         true                             True 21.1.0         PASS
+
+
+
+Checks: resolved dependencyInsight output and freshly generated merged manifests.
+Scope: build configuration only; device crash delivery and final release APK/mapping verification remain separate steps.
+Files: *-dependencies.txt, *-AndroidManifest.xml, manifest-build.txt.

@@ -159,6 +159,9 @@ network configuration rather than weakening the shared policy.
 
 ## Crash reporting (#49)
 
+The release recheck for issue #124, including build identity and Firebase evidence,
+is recorded in [Crashlytics verification](../docs/crashlytics-verification-124.md).
+
 Firebase project `movara-a9a67` contains two Android registrations:
 
 | Build | Package | Firebase app ID | Reporting |
