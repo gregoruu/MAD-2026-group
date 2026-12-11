@@ -29,6 +29,10 @@ import ee.movara.app.ui.theme.*
 internal const val PRIVACY_POLICY_URL =
     "https://github.com/gregoruu/MAD-2026-group/blob/main/docs/privacy-policy.md"
 
+// Public copy of docs/terms-of-service.md on the main branch.
+internal const val TERMS_OF_SERVICE_URL =
+    "https://github.com/gregoruu/MAD-2026-group/blob/main/docs/terms-of-service.md"
+
 @Composable
 fun AboutScreen(
     onBack: () -> Unit
@@ -158,6 +162,26 @@ fun AboutScreen(
         CreditLink(
             label = stringResource(R.string.about_privacy_link),
             url = PRIVACY_POLICY_URL
+        )
+
+        SectionDivider()
+
+        // Terms of Service: non-commercial use, TMDB data and service limitations.
+        SectionTitle(
+            stringResource(R.string.about_terms_title)
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Text(
+            text = stringResource(R.string.about_terms_summary),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MovaraTextSecondary
+        )
+
+        CreditLink(
+            label = stringResource(R.string.about_terms_link),
+            url = TERMS_OF_SERVICE_URL
         )
 
         SectionDivider()

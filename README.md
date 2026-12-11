@@ -30,5 +30,9 @@ An internet connection is needed to load movie data.
 Read how Movara handles data: [Privacy Policy](./docs/privacy-policy.md). The app links
 to it from the About screen.
 
+## **Terms of Service**
+Read the conditions for using Movara: [Terms of Service](./docs/terms-of-service.md). The app
+links to them from the About screen.
+
 ## **Contribution rules**
 View rules here: [CONTRIBUTION_RULES.md](./CONTRIBUTION_RULES.md)

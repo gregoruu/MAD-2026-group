@@ -499,6 +499,9 @@ metadata requests. Its code has no account, list-storage or synchronization endp
 The user-facing [Privacy Policy](privacy-policy.md) describes these data practices
 and is linked from the About screen through `PRIVACY_POLICY_URL`. Update it whenever
 a change below alters what is stored, sent or retained.
+The [Terms of Service](terms-of-service.md), linked through `TERMS_OF_SERVICE_URL`,
+describe non-commercial use, TMDB data, third-party resources and service limitations.
+Update them when features, external services or bundled third-party resources change.
 
 Local persistence does not mean that no preference-related information leaves the
 device. Searches, movie IDs and discovery filters reach Cloudflare and then TMDB.

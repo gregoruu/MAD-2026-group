@@ -41,6 +41,11 @@
     <string name="about_privacy_link">Read the Privacy Policy</string>
     <string name="about_link_open_error">No app could open this link.</string>
 
+    <!-- Terms of Service -->
+    <string name="about_terms_title">TERMS OF SERVICE</string>
+    <string name="about_terms_summary">Movara is a free, non-commercial student project. Movie information comes from TMDB and may be incomplete or out of date. The app is provided as is, and your lists are stored only on this device.</string>
+    <string name="about_terms_link">Read the Terms of Service</string>
+
     <!-- Team members -->
     <string name="about_team_title">TEAM MEMBERS</string>
     <string name="about_team_marten">Marten Tiisler</string>
