@@ -161,7 +161,7 @@ internal fun SavedMoviesTabs(
       type.label.split(" ") + if (state.isLoading) "…" else state.lists.movies(type).size.toString()
     }.maxOf { text ->
       textMeasurer.measure(text, style = labelStyle, softWrap = false).size.width
-    }.toDp() + 8.dp
+    }.toDp() + 9.dp // Extra slack for each 4.dp padding side rounding separately.
   }.coerceAtLeast(48.dp)
   BoxWithConstraints(Modifier.fillMaxWidth()) {
     val rowWidth = maxOf(maxWidth, minimumTabWidth * MovieListType.entries.size + 16.dp)
