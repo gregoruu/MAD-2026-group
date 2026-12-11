@@ -74,8 +74,11 @@ class SavedMoviesTabLayoutTest(
       assertEquals(tabs.first().top.value, tab.top.value, 1f)
       assertEquals(tabs.first().bottom.value, tab.bottom.value, 1f)
       assertEquals((tabs.first().right - tabs.first().left).value, (tab.right - tab.left).value, 1f)
-      assertTrue(tab.right - tab.left >= 48.dp)
-      assertTrue(tab.bottom - tab.top >= 48.dp)
+      // Framework bounds include pixel rounding; use Compose's size assertions
+      // with their standard tolerance instead of comparing converted dp exactly.
+      compose.onNode(hasText(label) and isSelectable())
+        .assertWidthIsAtLeast(48.dp)
+        .assertHeightIsAtLeast(48.dp)
       assertTrue(counter.top >= text.bottom)
       assertTrue(counter.bottom <= tab.bottom)
       assertEquals((tab.left + tab.right).value / 2, (counter.left + counter.right).value / 2, 1f)
