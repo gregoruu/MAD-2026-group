@@ -73,6 +73,8 @@ class SavedMoviesTabLayoutTest(
       val text = compose.onNodeWithText(label, useUnmergedTree = true).getUnclippedBoundsInRoot()
       assertEquals(tabs.first().top.value, tab.top.value, 1f)
       assertEquals(tabs.first().bottom.value, tab.bottom.value, 1f)
+      assertEquals((tabs.first().right - tabs.first().left).value, (tab.right - tab.left).value, 1f)
+      assertTrue(tab.right - tab.left >= 48.dp)
       assertTrue(tab.bottom - tab.top >= 48.dp)
       assertTrue(counter.top >= text.bottom)
       assertTrue(counter.bottom <= tab.bottom)
@@ -80,24 +82,28 @@ class SavedMoviesTabLayoutTest(
     }
   }
 
-  @Test fun overflowIndicatorAppearsOnlyWhenNaturalWidthsNeedScrolling() {
+  @Test fun equalTabsFillAvailableWidthAndOnlyScrollWhenNeeded() {
     showTabs()
     val viewport = compose.onNodeWithTag("saved_movies_tabs")
     val range = viewport.fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange]
-    // Regression: equal-width segments overflowed here although the natural labels fit.
-    if (width == 320 && fontScale == 1.5f) {
-      assertEquals("Natural tab widths should fit at 320dp / 1.5x", 0f, range.maxValue(), 1f)
+    if (width == 320 && fontScale <= 1.5f) {
+      assertEquals("Tabs should fit by wrapping Watch Later between words", 0f, range.maxValue(), 1f)
     }
     val tabs = labels.map {
       compose.onNode(hasText(it) and isSelectable()).getUnclippedBoundsInRoot()
     }
-    val naturalWidth = tabs.fold(0.dp) { sum, bounds -> sum + (bounds.right - bounds.left) }
+    val totalWidth = tabs.last().right - tabs.first().left
+    tabs.zipWithNext().forEach { (first, second) ->
+      assertEquals(8f, (second.left - first.right).value, 1f)
+    }
     val viewportBounds = viewport.getUnclippedBoundsInRoot()
     val available = viewportBounds.right - viewportBounds.left
-    if (naturalWidth > available + 1.dp) {
+    assertEquals(viewportBounds.left.value, tabs.first().left.value, 1f)
+    if (totalWidth > available + 1.dp) {
       assertTrue(range.maxValue() > 0f)
       compose.onNodeWithTag("saved_movies_tabs_scrollbar").assertIsDisplayed()
     } else {
+      assertEquals(available.value, totalWidth.value, 1f)
       assertEquals(0f, range.maxValue(), 1f)
       compose.onNodeWithTag("saved_movies_tabs_scrollbar").assertDoesNotExist()
       labels.forEach { compose.onNode(hasText(it) and isSelectable()).assertIsDisplayed() }
@@ -115,13 +121,18 @@ class SavedMoviesTabLayoutTest(
     val results = mutableListOf<TextLayoutResult>()
     node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
     val layout = results.single()
-    // Single-line settings alone do not detect clipping: compare actual glyph extents.
-    assertTrue(layout.getLineLeft(0) >= -1f)
     assertTrue(
-      "Text must fit: ${layout.layoutInput.text}; size=${layout.size}, right=${layout.getLineRight(0)}",
-      layout.getLineRight(0) <= layout.size.width + 1f
+      "Text must not overflow: ${layout.layoutInput.text}; size=${layout.size}",
+      !layout.hasVisualOverflow
     )
-    assertTrue(layout.getLineBottom(0) <= layout.size.height + 1f)
+    repeat(layout.lineCount) { line ->
+      assertTrue(layout.getLineLeft(line) >= -1f)
+      assertTrue(
+        "Text must fit: ${layout.layoutInput.text}; size=${layout.size}, right=${layout.getLineRight(line)}",
+        layout.getLineRight(line) <= layout.size.width + 1f
+      )
+      assertTrue(layout.getLineBottom(line) <= layout.size.height + 1f)
+    }
   }
 
   companion object {
