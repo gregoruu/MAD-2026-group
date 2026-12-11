@@ -1,0 +1,12 @@
+﻿Calculating task graph as no cached configuration is available for tasks: :app:uploadCrashlyticsMappingFileRelease
+
+> Configure project :app
+WARNING: BuildType 'staging' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+
+> Task :app:processReleaseGoogleServices UP-TO-DATE
+> Task :app:uploadCrashlyticsMappingFileRelease
+
+BUILD SUCCESSFUL in 7s
+2 actionable tasks: 1 executed, 1 up-to-date
+Configuration cache entry stored.
