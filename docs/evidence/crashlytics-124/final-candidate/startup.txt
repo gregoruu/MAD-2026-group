@@ -1,0 +1,7 @@
+﻿Starting: Intent { cmp=ee.movara.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: ee.movara.app/.MainActivity
+TotalTime: 4670
+WaitTime: 4760
+Complete
