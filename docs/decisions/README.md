@@ -11,4 +11,4 @@ keeps two people working on different decisions out of each other's way.
 | Decision | Subject |
 | --- | --- |
 | [0001](0001-tmdb-api-key-in-the-client.md) | Superseded: previous client-side TMDB API key approach |
-| [0002](0002-no-product-analytics.md) | No product analytics; quality is monitored with Crashlytics and testing |
+| [0002](0002-no-product-analytics.md) | Proposed, pending instructor approval: no product analytics; quality is monitored with Crashlytics and testing |

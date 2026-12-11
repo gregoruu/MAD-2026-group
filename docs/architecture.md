@@ -518,10 +518,13 @@ login credential.
 
 Debug contains no Firebase SDK. Staging and release include Firebase Crashlytics
 for diagnostics, as described below; Google Analytics and advertising SDKs are not
-included. Movara collects no product or usage analytics; see
-[Decision 0002](decisions/0002-no-product-analytics.md) for how quality is monitored instead. Genre artwork, fonts and the TMDB logo are bundled resources. About's attribution
-and licence links open external sites through `LocalUriHandler` when tapped, so
-those visits are subject to the destination/browser's handling. Debug and staging
+included. Movara does not intentionally collect product or usage analytics. This is
+separate from the feature requests above, which still send search text, movie IDs and
+preference-derived filters. See [Decision 0002](decisions/0002-no-product-analytics.md)
+for how quality is monitored instead. Genre artwork, fonts and the TMDB logo are
+bundled resources. About's attribution and licence links open external sites through
+`LocalUriHandler` when tapped, so those visits are subject to the destination/browser's
+handling. Debug and staging
 HTTP BODY logging can expose search terms, movie IDs and responses in development
 logs, even though the TMDB key is absent. Repository code cannot establish
 Cloudflare/TMDB retention policies or live account-level logging settings.
