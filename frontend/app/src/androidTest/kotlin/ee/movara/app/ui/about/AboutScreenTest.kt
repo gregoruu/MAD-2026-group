@@ -75,6 +75,33 @@ class AboutScreenTest {
     }
 
     @Test
+    fun termsOfServiceLinkDoesNotCrashWhenNoAppCanOpenIt() {
+        var attempts = 0
+        val uriHandler = object : UriHandler {
+            override fun openUri(uri: String) {
+                attempts++
+                throw IllegalArgumentException("No activity can open this URI")
+            }
+        }
+
+        compose.setContent {
+            CompositionLocalProvider(LocalUriHandler provides uriHandler) {
+                MovaraTheme {
+                    AboutScreen(onBack = {})
+                }
+            }
+        }
+
+        compose.onNodeWithText("Read the Terms of Service")
+            .performScrollTo()
+            .performClick()
+
+        compose.waitForIdle()
+        assertEquals(1, attempts)
+        compose.onNodeWithText("Read the Terms of Service").assertIsDisplayed()
+    }
+
+    @Test
     fun privacyPolicyLinkDoesNotCrashWhenNoAppCanOpenIt() {
         var attempts = 0
         val uriHandler = object : UriHandler {

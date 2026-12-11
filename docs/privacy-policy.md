@@ -195,7 +195,8 @@ and the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ### Links to other websites
 
-The About screen contains links to TMDB, license texts and this Privacy Policy.
+The About screen contains links to TMDB, license texts, our
+[Terms of Service](terms-of-service.md) and this Privacy Policy.
 These open in your web browser, and the visited website's own privacy policy
 applies. This Privacy Policy is published on GitHub, so GitHub's
 [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
@@ -305,7 +306,10 @@ Policy and its effective date. Earlier versions remain available in the
 
 For questions about this Privacy Policy or your information, contact the Movara team:
 
-- **Email:** TBA, for private privacy-related enquiries and personal data requests.
+- **Email:** not yet established. **Remaining manual task:** the team must provide
+  and verify a project contact email for private privacy-related enquiries and
+  personal data requests.
 - **GitHub:** [open an issue](https://github.com/gregoruu/MAD-2026-group/issues)
   in the project repository for general questions or bug reports. Issues are
-  public, so do not include personal information there; use email instead.
+  public, so do not include personal information there. A private contact channel
+  is pending the email setup above.

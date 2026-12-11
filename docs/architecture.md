@@ -502,6 +502,18 @@ a change below alters what is stored, sent or retained.
 The [Terms of Service](terms-of-service.md), linked through `TERMS_OF_SERVICE_URL`,
 describe non-commercial use, TMDB data, third-party resources and service limitations.
 Update them when features, external services or bundled third-party resources change.
+The in-app Terms URL intentionally points to
+`https://github.com/gregoruu/MAD-2026-group/blob/main/docs/terms-of-service.md`,
+the public location after merging. **Remaining manual task for #134:** after the
+branch is merged, open this URL in a browser and from the About screen to verify
+that the published Terms are accessible. The UI test checks the requested URL
+with a fake URI handler; it does not verify the live document.
+
+The #134 review checked ownership, non-commercial use and attribution wording
+against [TMDB's official FAQ](https://developer.themoviedb.org/docs/faq). Direct
+access to the [API Terms of Use](https://www.themoviedb.org/api-terms-of-use)
+returned HTTP 403 during review. **Remaining manual task:** compare the complete
+Terms with that official page in a browser before publication.
 
 Local persistence does not mean that no preference-related information leaves the
 device. Searches, movie IDs and discovery filters reach Cloudflare and then TMDB.

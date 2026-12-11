@@ -74,10 +74,10 @@ Please keep in mind that:
 - **TMDB content is not checked by us.** It is contributed by TMDB's community and
   may be incomplete, inaccurate or out of date. Ratings are TMDB community ratings,
   not Movara's own reviews.
-- **Movie information and images belong to others.** Text, data and artwork from
-  TMDB are owned by TMDB, its contributors or the respective rights holders, such
-  as film studios. These Terms do not give you any right to copy, publish or
-  otherwise reuse them outside the app.
+- **Movie data and artwork may be protected.** Movie data and artwork provided
+  through TMDB may be protected by intellectual property rights and remain subject
+  to the rights of their respective owners. These Terms do not give you any right
+  to copy, publish or otherwise reuse them outside the app.
 - **TMDB decides what is available.** The app depends on TMDB's API and image
   service. If TMDB changes, limits or ends access, parts of Movara may stop working.
 
@@ -164,8 +164,10 @@ licence to copy, modify or redistribute the source code. Unless the repository
 states a licence, its public visibility gives you only the rights allowed by
 [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
 
-Movie information, images and third-party resources remain the property of their
-owners, as described in [Movie data from TMDB](#movie-data-from-tmdb) and
+Movie data and artwork provided through TMDB may be protected by intellectual
+property rights and remain subject to the rights of their respective owners, as
+described in [Movie data from TMDB](#movie-data-from-tmdb). Other third-party
+resources remain subject to their own rights and licences, as described in
 [Third-party services and resources](#third-party-services-and-resources).
 
 ## Privacy
@@ -225,5 +227,6 @@ For questions about these Terms or to report a problem, contact the Movara team:
 - **GitHub:** [open an issue](https://github.com/gregoruu/MAD-2026-group/issues)
   in the project repository for questions, bug reports and feedback. Issues are
   public, so do not include personal information there.
-- **Private enquiries:** for privacy questions and personal data requests, use the
-  contact details in the [Privacy Policy](privacy-policy.md#contact).
+- **Private enquiries:** see [Privacy Policy contact details](privacy-policy.md#contact)
+  for privacy questions and personal data requests. A private contact email has not
+  yet been established and remains a manual task for the team.
