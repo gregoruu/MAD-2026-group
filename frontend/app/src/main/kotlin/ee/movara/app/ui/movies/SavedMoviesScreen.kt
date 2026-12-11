@@ -151,14 +151,17 @@ internal fun SavedMoviesTabs(
   Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
     Row(
       Modifier.testTag("saved_movies_tabs").fillMaxWidth()
-        .horizontalScroll(scroll).selectableGroup().height(IntrinsicSize.Min),
+        .horizontalScroll(scroll)
+        .selectableGroup()
+        .height(IntrinsicSize.Min),
       horizontalArrangement = Arrangement.SpaceEvenly
     ) {
-      MovieListType.entries.forEachIndexed { index, type ->
+      MovieListType.entries.forEach { type ->
         val active = selected == type
         Surface(
           modifier = Modifier.bringIntoViewRequester(requesters.getValue(type))
-            .fillMaxHeight().sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .fillMaxHeight()
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .selectable(
               selected = active,
               role = Role.Tab,
@@ -167,7 +170,7 @@ internal fun SavedMoviesTabs(
                 scope.launch { requesters.getValue(type).bringIntoView() }
               }
             ),
-          shape = SegmentedButtonDefaults.itemShape(index, MovieListType.entries.size, RoundedCornerShape(8.dp)),
+          shape = RoundedCornerShape(8.dp),
           color = if (active) MovaraGold else MovaraSurface,
           contentColor = if (active) MovaraBackground else MovaraTextSecondary,
           border = BorderStroke(1.dp, if (active) MovaraGold else MovaraBorder)

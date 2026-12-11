@@ -390,6 +390,11 @@ private fun QuizChip(
         Spacer(Modifier.size(FilterChipDefaults.IconSize))
       }
     },
+    colors = FilterChipDefaults.filterChipColors(
+      selectedContainerColor = MaterialTheme.colorScheme.primary,
+      selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+      selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary
+    ),
     modifier = Modifier.heightIn(min = 48.dp)
   )
 }
@@ -425,8 +430,10 @@ private fun FavouriteMovieCard(
     }
     Text(
       movie.title,
-      style = MaterialTheme.typography.labelLarge,
-      maxLines = 2, overflow = TextOverflow.Ellipsis,
+      style = MaterialTheme.typography.titleSmall,
+      minLines = 2,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
       modifier = Modifier.padding(top = 8.dp)
     )
     movie.releaseYear?.let {

@@ -443,14 +443,20 @@ private val mainTabs = listOf(
     outlinedIcon = R.drawable.ic_nav_home_outline,
     filledIcon = R.drawable.ic_nav_home_filled,
     route = HomeRoute,
-    isSelected = { destination -> destination?.hasRoute<HomeRoute>() == true }
+    isSelected = { destination ->
+      destination?.hasRoute<HomeRoute>() == true ||
+              destination?.hasRoute<SearchRoute>() == true
+    }
   ),
   MainTab(
     label = "Genres",
     outlinedIcon = R.drawable.ic_nav_style_outline,
     filledIcon = R.drawable.ic_nav_style_filled,
     route = GenresRoute,
-    isSelected = { destination -> destination?.hasRoute<GenresRoute>() == true }
+    isSelected = { destination ->
+      destination?.hasRoute<GenresRoute>() == true ||
+              destination?.hasRoute<SelectedGenreRoute>() == true
+    }
   ),
   MainTab(
     label = "My Movies",
