@@ -105,7 +105,7 @@ The Stage 4 requirement accepts an alternative to analytics only if it is approv
 Adding no new data collection does not replace that approval. Issue #125 stays open
 until the approval is recorded here, and the status above then changes to accepted.
 
-- **Requested:** not yet. Record the date and channel when the instructor is asked.
+- **Requested:** 2026-12-11, by message to the instructor.
 - **Approved by and date:** pending.
 - **Reference:** link to or quote of the instructor's reply.
 
