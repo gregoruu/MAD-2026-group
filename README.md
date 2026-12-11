@@ -26,5 +26,9 @@ The primary goal of this project is to design and deploy a fully functional Mini
 
 An internet connection is needed to load movie data.
 
+## **Privacy Policy**
+Read how Movara handles data: [Privacy Policy](./docs/privacy-policy.md). The app links
+to it from the About screen.
+
 ## **Contribution rules**
 View rules here: [CONTRIBUTION_RULES.md](./CONTRIBUTION_RULES.md)

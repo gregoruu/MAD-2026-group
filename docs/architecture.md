@@ -496,6 +496,10 @@ metadata requests. Its code has no account, list-storage or synchronization endp
 
 ### External services and privacy
 
+The user-facing [Privacy Policy](privacy-policy.md) describes these data practices
+and is linked from the About screen through `PRIVACY_POLICY_URL`. Update it whenever
+a change below alters what is stored, sent or retained.
+
 Local persistence does not mean that no preference-related information leaves the
 device. Searches, movie IDs and discovery filters reach Cloudflare and then TMDB.
 Home requests recommendations for selected Like/quiz-favourite IDs and discovery
@@ -554,8 +558,8 @@ failures retain the existing repository/UI handling.
 
 The collection policy is automatic diagnostics in staging/release with no in-app
 opt-in or opt-out control at present. It does not upload the Room lists or DataStore
-profile. Before public distribution, reflect the actual SDK data collection in the
-user-facing privacy information and any applicable store disclosures. Console
+profile. The [Privacy Policy](privacy-policy.md) discloses this collection and
+Crashlytics' 90-day retention; keep it and any store disclosures in sync. Console
 access follows the team's Firebase project permissions.
 
 R8 source/line attributes are preserved, and the Crashlytics Gradle plugin uploads
