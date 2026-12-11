@@ -1,6 +1,7 @@
 
 package ee.movara.app.ui.about
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -310,13 +312,19 @@ private fun CreditLink(
     url: String
 ) {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    val linkOpenError = stringResource(R.string.about_link_open_error)
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable {
-                uriHandler.openUri(url)
+                try {
+                    uriHandler.openUri(url)
+                } catch (_: IllegalArgumentException) {
+                    Toast.makeText(context, linkOpenError, Toast.LENGTH_SHORT).show()
+                }
             },
         contentAlignment = Alignment.CenterStart
     ) {

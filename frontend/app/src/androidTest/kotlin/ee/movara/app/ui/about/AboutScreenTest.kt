@@ -40,6 +40,36 @@ class AboutScreenTest {
             .assertIsDisplayed()
             .performClick()
 
-        assertEquals(listOf(PRIVACY_POLICY_URL), openedUris)
+        assertEquals(
+            listOf("https://github.com/gregoruu/MAD-2026-group/blob/main/docs/privacy-policy.md"),
+            openedUris
+        )
+    }
+
+    @Test
+    fun privacyPolicyLinkDoesNotCrashWhenNoAppCanOpenIt() {
+        var attempts = 0
+        val uriHandler = object : UriHandler {
+            override fun openUri(uri: String) {
+                attempts++
+                throw IllegalArgumentException("No activity can open this URI")
+            }
+        }
+
+        compose.setContent {
+            CompositionLocalProvider(LocalUriHandler provides uriHandler) {
+                MovaraTheme {
+                    AboutScreen(onBack = {})
+                }
+            }
+        }
+
+        compose.onNodeWithText("Read the Privacy Policy")
+            .performScrollTo()
+            .performClick()
+
+        compose.waitForIdle()
+        assertEquals(1, attempts)
+        compose.onNodeWithText("Read the Privacy Policy").assertIsDisplayed()
     }
 }

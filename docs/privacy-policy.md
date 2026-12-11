@@ -1,6 +1,6 @@
 # Movara Privacy Policy
 
-**Effective date:** 10 December 2026
+**Effective date:** 11 December 2026
 
 This Privacy Policy explains what information the Movara Android app stores, what
 leaves your device, who receives it and how you can delete it. It applies to the
@@ -15,28 +15,40 @@ See [Contact](#contact) for how to reach us.
 
 - Movara has **no user accounts**. We do not ask for your name, email address,
   phone number or password.
-- Your movie lists and movie preferences are **stored only on your device**.
-  We have no server that stores them, and we cannot see them.
+- Your **complete movie lists and preference profile are stored on your device**.
+  For recommendations, selected movie IDs, preferred genres and minimum ratings
+  are sent through Cloudflare to TMDB. We do not store your complete lists or
+  profile on a server.
 - To show movie information, the app sends requests such as search text and
   movie IDs to **our proxy on Cloudflare**, which forwards them to
   **The Movie Database (TMDB)**. Movie posters are loaded **directly from TMDB**.
 - If the app crashes, a **crash report** is sent to **Firebase Crashlytics**
   (Google). Firebase begins deleting crash reports and their associated
-  identifiers after 90 days.
-- Movara has **no analytics, no advertising and no tracking** across apps
+  identifiers after 90 days. Firebase also receives **session statistics even
+  when the app does not crash**; see the Firebase section for retention details.
+- Movara has **no Google Analytics, no advertising and no tracking** across apps
   or websites. We do not sell your information.
 - Uninstalling the app or clearing its storage **deletes everything** Movara
   stored on your device.
 
 ## Permissions
 
-Movara requests only two Android permissions. Both are granted automatically
-when the app is installed, and the app shows no permission prompts.
+Movara uses the following Android platform permissions. Both are granted
+automatically when the app is installed, and the app shows no permission prompts.
 
 - **Internet access** (`INTERNET`): to load movie information and images and
   to send crash reports.
 - **View network connections** (`ACCESS_NETWORK_STATE`): to show a message
   when you are offline.
+
+The release build's merged manifest was checked on 11 December 2026 using
+`./gradlew :app:processReleaseManifest`. It declares **three uses-permission
+entries**: the two above and an app-defined permission added by AndroidX,
+`ee.movara.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. This is a
+signature-protected permission used to restrict internal broadcast receivers;
+it does not grant access to personal data or show a permission prompt.
+Dependency updates can change the merged manifest, so it must be checked again
+when preparing a new release.
 
 Movara does not access your location, contacts, camera, microphone, photos,
 files or other apps' data.
@@ -44,7 +56,9 @@ files or other apps' data.
 ## Information stored on your device
 
 Movara keeps the following information in the app's private storage on your
-device. Other apps cannot read it. This information is not sent to us.
+device. Other apps cannot read it. Complete lists and the preference profile
+are not uploaded, but selected values are used in external movie requests as
+described below.
 
 ### Your movie lists
 
@@ -120,7 +134,7 @@ Posters and backdrops are downloaded **directly** from TMDB's image service
 address, the requested image and standard request information from your device.
 See the [TMDB privacy policy](https://www.themoviedb.org/privacy-policy).
 
-### Crash reports: Firebase Crashlytics
+### Crash reports and sessions: Firebase
 
 Movara uses [Firebase Crashlytics](https://firebase.google.com/products/crashlytics),
 a Google service, to find and fix crashes. It is active in Movara and
@@ -131,8 +145,9 @@ the app to turn it off.
 
 - After the app crashes or stops responding, a crash report is sent the
   next time the app is opened with an internet connection.
-- When you open the app, a small session record is sent. It is used to
-  calculate how many sessions end without a crash.
+- Firebase Sessions sends session records when the app is opened or a new
+  session starts, including when no crash occurs. These records are used to
+  calculate crash-free session statistics.
 
 **What is sent:**
 
@@ -143,17 +158,34 @@ the app to turn it off.
   and network connection type;
 - the time the app was opened;
 - random identifiers created for this installation of the app (a Crashlytics
-  installation ID and a Firebase installation ID). They are not your name,
-  phone number or advertising ID;
+  installation UUID and a Firebase installation ID);
+- a **Firebase session ID**, a random UUID that associates events with a
+  session. These identifiers are not your name, phone number or advertising ID;
 - your IP address, which is visible to Google when the report is sent.
 
 **What is not sent:** your movie lists, your movie preferences, your search
 text or any account details. We do not attach a user ID or custom logs to
 crash reports.
 
-**How long it is kept:** Firebase Crashlytics keeps crash reports and their
-associated identifiers for **90 days**, after which it begins removing them
-from live and backup systems.
+**How long it is kept:**
+
+- **Crashlytics reports:** crash traces and associated identifiers are kept for
+  **90 days**, after which Firebase begins removing them from live and backup
+  systems. This is a report retention period, not a blanket deadline for all
+  Firebase data.
+- **Firebase Installations:** the installation ID has its own lifecycle.
+  [Deleting an installation ID](https://firebase.google.com/docs/projects/manage-installations#delete_a_firebase_installation)
+  through the Firebase API starts removal of data tied to it from live and
+  backup systems within **180 days**. Firebase also deletes inactive
+  installations after **270 days of inactivity**. Active Firebase services can
+  generate a new ID after deletion. Movara currently has no in-app control to
+  request this API deletion.
+- **Firebase Sessions:** session records also cover sessions without crashes.
+  Firebase's public privacy documentation does not specify a separate retention
+  period or a user-facing deletion procedure for these records. We therefore
+  cannot promise that all Sessions data is deleted after 90 days. See
+  [Firebase's privacy documentation](https://firebase.google.com/support/privacy)
+  and [contact us](#contact) with deletion questions.
 
 Google processes this information on our behalf, as a data processor.
 It may be processed on Google's servers outside the European Union, under
@@ -171,9 +203,9 @@ applies when you read it there.
 
 ## Analytics and advertising
 
-Movara does **not** use analytics tools (such as Google Analytics for Firebase),
+Movara does **not** use Google Analytics for Firebase,
 advertising networks or your advertising ID. It does not track you across other
-apps or websites. Firebase Crashlytics is our only way of monitoring app quality,
+apps or websites. Firebase Crashlytics and its session statistics monitor app quality,
 as described above.
 
 We do not sell, rent or share your information for advertising.
@@ -187,6 +219,8 @@ We do not sell, rent or share your information for advertising.
 | Saved movie information, including previous searches | Until you delete the app's data |
 | Image cache | Until replaced by newer images, cleared by Android or deleted with the app's data |
 | Crash reports and associated identifiers | Removal from live and backup systems begins after 90 days |
+| Firebase installation ID and data tied to it | API deletion removes linked data within 180 days; inactive installations are deleted after 270 days of inactivity |
+| Firebase Sessions records, including sessions without crashes | No separate retention period or user-facing deletion procedure is specified in Firebase's public privacy documentation; see the Firebase section above |
 | Requests to Cloudflare and TMDB | Movara does not store them. Cloudflare and TMDB handle them under their own policies |
 
 ## How to delete your information
@@ -209,6 +243,10 @@ cannot tell which reports came from your device. Firebase automatically begins
 removing crash reports and their associated identifiers from live and backup
 systems after 90 days.
 
+Clearing storage or uninstalling the app does **not** itself request deletion
+of data already sent to Firebase. Installation and session data follow the
+separate rules described in the Firebase section above.
+
 ## Legal basis
 
 Where the EU General Data Protection Regulation (GDPR) applies, we rely on our
@@ -218,8 +256,9 @@ Where the EU General Data Protection Regulation (GDPR) applies, we rely on our
   which requires sending requests to Cloudflare and TMDB;
 - to keep the app stable by detecting and fixing crashes.
 
-Your lists and preferences are processed only on your device to provide the
-app's features.
+Your complete lists and preference profile are stored on your device. Selected
+movie IDs, preferred genres and minimum ratings are also processed by
+Cloudflare and TMDB to provide recommendations, as described above.
 
 ## Your rights
 
@@ -266,6 +305,9 @@ Policy and its effective date. Earlier versions remain available in the
 
 For questions about this Privacy Policy or your information, contact the Movara team:
 
+- **Email:** [gregor.uustalu@gmail.com](mailto:gregor.uustalu@gmail.com)
+  (Gregor Uustalu), for private privacy-related enquiries and personal data
+  requests.
 - **GitHub:** [open an issue](https://github.com/gregoruu/MAD-2026-group/issues)
-  in the project repository. Issues are public, so do not include personal
-  information there.
+  in the project repository for general questions or bug reports. Issues are
+  public, so do not include personal information there; use email instead.
