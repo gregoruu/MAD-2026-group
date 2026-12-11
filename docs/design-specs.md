@@ -160,7 +160,7 @@ Main target: **Compact (412 × 917 dp)**, phones in portrait. Also designed: **M
 - **Genre images:** one image per genre chosen by the team, from Unsplash (free to use), added to the app as WebP, about 800 × 500 px, with a dark overlay so the white genre name is easy to read.
 - **Fonts:** Barlow Condensed and Inter, added to the app as font files.
 - **App icon:** Android adaptive icon (108 × 108 dp), created with Android Studio's Image Asset tool, which makes the files for all screen densities.
-- **TMDB logo:** shown on the About screen together with the sentence "Movara uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
+- **TMDB logo:** shown on the About screen together with the sentence "This product uses the TMDB API but is not endorsed or certified by TMDB."
 
 ---
 

@@ -506,14 +506,21 @@ The in-app Terms URL intentionally points to
 `https://github.com/gregoruu/MAD-2026-group/blob/main/docs/terms-of-service.md`,
 the public location after merging. **Remaining manual task for #134:** after the
 branch is merged, open this URL in a browser and from the About screen to verify
-that the published Terms are accessible. The UI test checks the requested URL
+that the published Terms load without authentication. Also open the Privacy Policy
+from About and confirm it still works. The UI test checks the requested URL
 with a fake URI handler; it does not verify the live document.
 
-The #134 review checked ownership, non-commercial use and attribution wording
-against [TMDB's official FAQ](https://developer.themoviedb.org/docs/faq). Direct
-access to the [API Terms of Use](https://www.themoviedb.org/api-terms-of-use)
-returned HTTP 403 during review. **Remaining manual task:** compare the complete
-Terms with that official page in a browser before publication.
+The #134 review checked non-commercial licensing guidance, attribution, branding
+rules and TMDB's disclaimer of ownership against
+[TMDB's official FAQ](https://developer.themoviedb.org/docs/faq). The required
+notice is reproduced exactly in About and the Terms. The bundled logo is displayed
+without tint or transformation, using `ContentScale.Fit` to preserve its proportions.
+The [API Terms of Use](https://www.themoviedb.org/api-terms-of-use) and
+[approved logos page](https://www.themoviedb.org/about/logos-attribution) could not
+be accessed by the review's web tool. **Remaining manual task:** read the complete
+API terms, including redistribution/reuse conditions, and compare the bundled logo
+with an approved original in a browser before publication. Full compliance with
+those inaccessible pages has not been verified.
 
 Local persistence does not mean that no preference-related information leaves the
 device. Searches, movie IDs and discovery filters reach Cloudflare and then TMDB.
@@ -616,8 +623,7 @@ Choices that were not obvious, and what was rejected along the way, are recorded
 file at a time in [docs/decisions](decisions/README.md). Read the relevant decision
 alongside the current implementation before changing the thing it describes.
 
-[Decision 0001](decisions/0001-tmdb-api-key-in-the-client.md) and its index still describe
-the earlier client-side key and empty-backend design. That description no longer
-matches the implementation: the key now lives in the Worker secret, as documented
-above and in [api-docs.md](api-docs.md). The historical decision needs a separate
-update; its client-key assumptions should not be used as current setup instructions.
+[Decision 0001](decisions/0001-tmdb-api-key-in-the-client.md) and its index mark
+the earlier client-side key and empty-backend design as superseded. The historical
+rationale is retained; the current key lives in the Worker secret, as documented
+above and in [api-docs.md](api-docs.md). Use those current guides for setup.

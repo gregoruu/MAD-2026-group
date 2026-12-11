@@ -17,8 +17,8 @@ See [Contact](#contact) for how to reach us.
 - Movara is **free** and **non-commercial**. It has no ads, purchases or
   subscriptions, and you may use it only for personal, non-commercial purposes.
 - Movie information and images come from **The Movie Database (TMDB)**.
-  Movara uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise
-  approved by TMDB. We cannot guarantee that this information is correct or complete.
+  This product uses the TMDB API but is not endorsed or certified by TMDB.
+  We cannot guarantee that this information is correct or complete.
 - Recommendations are **automated suggestions**. Movara does not show where a
   movie can be watched or its age rating, and it has no parental controls.
 - Your movie lists are stored **only on your device**. There is no backup, sync or
@@ -56,8 +56,9 @@ non-commercial use, subject to these Terms.
 
 You may not sell, rent or charge others for access to Movara, include it in a paid
 product or service, or use the app or the information shown in it for commercial
-purposes. This also reflects the TMDB API terms, which do not allow commercial use
-of TMDB data without a separate agreement with TMDB.
+purposes. [TMDB's official FAQ](https://developer.themoviedb.org/docs/faq) states
+that free API use is for non-commercial purposes with attribution; commercial use
+requires a separate license from TMDB.
 
 ## Movie data from TMDB
 
@@ -66,8 +67,7 @@ a community-built movie database. This includes titles, overviews, release dates
 genres, ratings, vote counts, cast and crew, posters, backdrops and the movie
 recommendations that Movara ranks for you.
 
-> Movara uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise
-> approved by TMDB.
+> This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 The TMDB logo and attribution are shown on the app's **About** screen.
 
@@ -231,6 +231,7 @@ For questions about these Terms or to report a problem, contact the Movara team:
 - **GitHub:** [open an issue](https://github.com/gregoruu/MAD-2026-group/issues)
   in the project repository for questions, bug reports and feedback. Issues are
   public, so do not include personal information there.
-- **Private enquiries:** see [Privacy Policy contact details](privacy-policy.md#contact)
-  for privacy questions and personal data requests. A private contact email has not
-  yet been established and remains a manual task for the team.
+- **Email:** not yet established. **Remaining manual task:** the team must provide
+  and verify a project contact email for private enquiries, including questions
+  about these Terms, privacy and personal data requests. See also the
+  [Privacy Policy contact details](privacy-policy.md#contact).

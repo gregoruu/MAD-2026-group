@@ -37,7 +37,10 @@ Android Studio stores your SDK path in the ignored `local.properties` file. No u
 
 ## 3. How the app reaches TMDB
 
-Movara reads movie data from [TMDB](https://www.themoviedb.org/). The app does not talk to TMDB directly: it sends its requests to the TMDB proxy in `backend/`, a Cloudflare Worker that adds the API key and forwards them. The key is stored only in Cloudflare, so no build of the app contains it, and you do not need a key of your own.
+Movara reads movie metadata from [TMDB](https://www.themoviedb.org/) through the
+TMDB proxy in `backend/`, a Cloudflare Worker that adds the API key and forwards
+requests. The key is stored only in Cloudflare, so no build of the app contains
+it, and you do not need a key of your own. Image requests go directly to TMDB.
 
 | Build type | Proxy |
 | --- | --- |
@@ -280,16 +283,15 @@ Movie images use the shared TmdbImage component and an application-wide
 Coil ImageLoader with crossfade enabled.
 
 Cards and rows use w342, Spotlight uses w500, and Movie Details
-backgrounds should use w780.
-
-The Movie Details screen is not implemented yet; its w780 integration still
-needs to be completed under issue #36. Genre tiles share the same loading
-and error rendering while keeping their image URLs unchanged.
+uses w780 for its hero image, falling back between backdrop and poster paths.
+Genre tiles share the same loading and error rendering with bundled artwork.
 
 Missing or failed images show a dark placeholder with a movie icon.
 The disk cache stores up to 100 MiB of images. Previously loaded images
 can appear offline while they remain cached. Movie metadata is not
-stored by this image cache.
+stored by this image cache. Font copyright and license notices are bundled in
+`res/raw/ofl_barlow_condensed.txt` and `res/raw/ofl_inter.txt`; `res/raw/keep.xml`
+keeps both notices in staging and release packages when resources are shrunk.
 
 ### Automated image tests
 
