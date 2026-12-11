@@ -9,3 +9,11 @@ Report enqueued to DataTransport: PASS
 Crashlytics reports backend returned HTTP 200: PASS
 Final-candidate event visual inspection in Firebase Console: not performed by agent
 Earlier test-build deobfuscation was visually verified from user-provided Firebase screenshots.
+
+Review follow-up (2026-12-11):
+The statements above describe the 2026-12-09 verification candidate after test-button removal, not a confirmed #130 submission artifact.
+The documented local candidate directory was empty. APK and mapping were recovered from Gradle release outputs after both SHA-256 hashes matched the committed evidence.
+Final submission artifact selection and verification (#130/#124): PENDING
+Candidate Console event screenshot, event URL and inspection record: PENDING
+Team-managed backup location and independent retrieval/hash confirmation: PENDING
+See docs/crashlytics-verification-124.md, Handoff, for completion requirements.
