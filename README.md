@@ -24,7 +24,9 @@ The primary goal of this project is to design and deploy a fully functional Mini
 4. If prompted, allow installation from the browser or file manager you used.
 5. Install and open **Movara (Staging)**.
 
-An internet connection is needed to load movie data.
+An internet connection is needed to load movie data. By installing and using Movara, you
+agree to the [Terms of Service](./docs/terms-of-service.md); see also the
+[Privacy Policy](./docs/privacy-policy.md).
 
 ## **Privacy Policy**
 Read how Movara handles data: [Privacy Policy](./docs/privacy-policy.md). The app links

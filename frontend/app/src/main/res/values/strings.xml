@@ -31,7 +31,7 @@
     <!-- TMDB attribution -->
     <string name="about_movie_data">MOVIE DATA</string>
     <string name="about_tmdb_logo_description">The Movie Database logo</string>
-    <string name="about_tmdb_notice">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="about_tmdb_notice">Movara uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</string>
     <string name="about_tmdb_source">Movie information and artwork are provided by The Movie Database.</string>
     <string name="about_tmdb_link">The Movie Database</string>
 
@@ -49,7 +49,7 @@
     <!-- Team members -->
     <string name="about_team_title">TEAM MEMBERS</string>
     <string name="about_team_marten">Marten Tiisler</string>
-    <string name="about_team_kristo">Kristo Kohtse</string>
+    <string name="about_team_kristo">Kristo Kontse</string>
     <string name="about_team_gregor">Gregor Uustalu</string>
     <string name="about_team_sander">Sander Zirel</string>
     <string name="about_team_anna">Anna Liisa Nurm</string>

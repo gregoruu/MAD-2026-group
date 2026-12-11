@@ -23,7 +23,8 @@ import ee.movara.app.R
 import ee.movara.app.ui.layout.LocalScreenLayout
 import ee.movara.app.ui.theme.*
 
-//Displays information about Movara, team members, TMDB attribution and third-party licenses.
+//Displays information about Movara, TMDB attribution, the Privacy Policy and Terms of Service,
+//team members and third-party licenses.
 
 // Public copy of docs/privacy-policy.md on the main branch.
 internal const val PRIVACY_POLICY_URL =

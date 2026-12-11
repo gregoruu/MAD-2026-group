@@ -5,7 +5,8 @@
 These Terms of Service ("Terms") apply to the Movara Android app (`ee.movara.app`)
 and to its test version, Movara (Staging) (`ee.movara.app.staging`). By installing
 or using Movara, you agree to these Terms. If you do not agree, please do not use
-the app and uninstall it.
+the app and uninstall it. You can open these Terms at any time from the app's
+**About** screen, using the info button on **My Movies**.
 
 Movara is a non-commercial student project. It is developed by Marten Tiisler,
 Kristo Kontse, Gregor Uustalu, Sander Zirel and Anna Liisa Nurm ("we", "us").
@@ -33,11 +34,12 @@ Movara helps you discover movies and keep track of the ones you care about.
 You can:
 
 - search for movies by title and browse movies by genre;
-- open a movie's details, such as its overview, release date, genres, rating,
-  cast and crew;
+- open a movie's details, such as its overview, release year, runtime, genres,
+  rating, director and main cast;
 - add movies to your **Liked**, **Watch Later** and **Watched** lists;
 - tell Movara your preferred genres, favourite movies and minimum rating in an
-  optional first-launch quiz (**Your taste**);
+  optional first-launch quiz, and change them later with **Your taste** on the
+  **Home** screen;
 - receive personalized recommendations and trending movies on the **Home** screen;
 - view previously loaded movie information while you are offline.
 
@@ -92,7 +94,7 @@ services. See our [Privacy Policy](privacy-policy.md) for what these requests co
 Movara relies on the following third parties. We are not affiliated with them,
 and their names and trademarks belong to their respective owners.
 
-| Service or resource | What Movara uses it for | Terms and licence |
+| Service or resource | What Movara uses it for | Terms, license or policy |
 | --- | --- | --- |
 | The Movie Database (TMDB) | Movie information, posters and backdrops | [TMDB API Terms of Use](https://www.themoviedb.org/api-terms-of-use) |
 | TMDB logo | Attribution on the About screen | [TMDB logos and attribution](https://www.themoviedb.org/about/logos-attribution) |
@@ -101,9 +103,10 @@ and their names and trademarks belong to their respective owners.
 | Barlow Condensed and Inter fonts | Text in the app | [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/) |
 | Google Material Symbols | Icons | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Unsplash photos | Genre images | [Unsplash License](https://unsplash.com/license) |
+| Open-source libraries, such as AndroidX and Jetpack Compose, Room, DataStore, Retrofit, OkHttp, Coil, Kotlin libraries and the Firebase SDK | Building blocks of the app | Their own open-source licenses, mainly the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
-These resources remain under their own licences, and nothing in these Terms changes
-those licences. Links in the app open third-party websites in your browser. We are
+These resources remain under their own licenses, and nothing in these Terms changes
+those licenses. Links in the app open third-party websites in your browser. We are
 not responsible for the content or practices of those websites.
 
 ## Service limitations
@@ -119,7 +122,7 @@ Please be aware of the following limitations:
   refresh recommendations. Offline, the app can only show information that was
   loaded earlier, and that information may be out of date.
 - **Recommendations are only suggestions.** They are calculated automatically from
-  your Likes, your quiz answers and TMDB data. We cannot guarantee that you will
+  your lists, your quiz answers and TMDB data. We cannot guarantee that you will
   enjoy a recommended movie or that it suits your preferences.
 - **No viewing or age information.** Movara does not show whether, where or at what
   price a movie can be watched. It does not show age ratings or offer parental
@@ -127,8 +130,8 @@ Please be aware of the following limitations:
   directed at children under 13.
 - **Your lists can be lost.** Your lists and preferences are stored only on your
   device. Movara has no account, cloud backup, sync, export or recovery feature.
-  Uninstalling the app, clearing its storage or moving to a new device deletes
-  them, and we cannot restore them.
+  Uninstalling the app or clearing its storage deletes them. They are not
+  transferred to a new device, and we cannot restore them.
 - **Errors can happen.** Movara may contain bugs. Crash reports help us find and fix
   problems, as described in the [Privacy Policy](privacy-policy.md).
 - **The test version is for testing.** Movara (Staging) may be less stable than
@@ -160,21 +163,21 @@ We may block or restrict requests that misuse our proxy.
 The Movara name, design and app are created by the Movara team. Movara's source
 code is published in a [public GitHub repository](https://github.com/gregoruu/MAD-2026-group)
 as part of a student project. These Terms let you use the app; they do not grant a
-licence to copy, modify or redistribute the source code. Unless the repository
-states a licence, its public visibility gives you only the rights allowed by
+license to copy, modify or redistribute the source code. Unless the repository
+states a license, its public visibility gives you only the rights allowed by
 [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).
 
 Movie data and artwork provided through TMDB may be protected by intellectual
 property rights and remain subject to the rights of their respective owners, as
 described in [Movie data from TMDB](#movie-data-from-tmdb). Other third-party
-resources remain subject to their own rights and licences, as described in
+resources remain subject to their own rights and licenses, as described in
 [Third-party services and resources](#third-party-services-and-resources).
 
 ## Privacy
 
 Movara has no accounts and stores your movie lists and preferences on your device.
 Some information, such as search text and movie IDs, is sent to Cloudflare and
-TMDB, and crash reports are sent to Firebase. Our
+TMDB, and crash reports and session statistics are sent to Firebase. Our
 [Privacy Policy](privacy-policy.md) explains what is stored, what leaves your device
 and how to delete it.
 
@@ -208,7 +211,8 @@ continue to apply after that.
 ## Changes to these Terms
 
 We may update these Terms when Movara changes. When we do, we will update the
-effective date above. Earlier versions remain available in the
+effective date above and mention significant changes in the release notes of the
+next Movara version. Earlier versions remain available in the
 [project's GitHub history](https://github.com/gregoruu/MAD-2026-group/commits/main/docs/terms-of-service.md).
 If you continue to use Movara after a change, the updated Terms apply. If you do
 not agree with them, stop using the app and uninstall it.
