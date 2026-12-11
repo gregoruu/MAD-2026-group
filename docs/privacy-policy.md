@@ -306,10 +306,10 @@ Policy and its effective date. Earlier versions remain available in the
 
 For questions about this Privacy Policy or your information, contact the Movara team:
 
-- **Email:** not yet established. **Remaining manual task:** the team must provide
-  and verify a project contact email for private enquiries, including questions
-  about the Terms of Service, privacy and personal data requests.
 - **GitHub:** [open an issue](https://github.com/gregoruu/MAD-2026-group/issues)
   in the project repository for general questions or bug reports. Issues are
-  public, so do not include personal information there. A private contact channel
-  is pending the email setup above.
+  public, so do not include personal information there.
+- **Private enquiries:** if your question involves personal information, such as a
+  personal data request, open an issue that only asks us to contact you privately.
+  Do not describe the personal details in the issue. We will then agree with you on
+  a private way to continue.

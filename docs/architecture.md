@@ -510,17 +510,21 @@ that the published Terms load without authentication. Also open the Privacy Poli
 from About and confirm it still works. The UI test checks the requested URL
 with a fake URI handler; it does not verify the live document.
 
-The #134 review checked non-commercial licensing guidance, attribution, branding
-rules and TMDB's disclaimer of ownership against
-[TMDB's official FAQ](https://developer.themoviedb.org/docs/faq). The required
-notice is reproduced exactly in About and the Terms. The bundled logo is displayed
-without tint or transformation, using `ContentScale.Fit` to preserve its proportions.
-The [API Terms of Use](https://www.themoviedb.org/api-terms-of-use) and
-[approved logos page](https://www.themoviedb.org/about/logos-attribution) could not
-be accessed by the review's web tool. **Remaining manual task:** read the complete
-API terms, including redistribution/reuse conditions, and compare the bundled logo
-with an approved original in a browser before publication. Full compliance with
-those inaccessible pages has not been verified.
+The #134 review checked the Terms and About screen against the
+[TMDB API Terms of Use](https://www.themoviedb.org/api-terms-of-use) (last updated
+20 October 2023) and [TMDB's official FAQ](https://developer.themoviedb.org/docs/faq).
+About and the Terms reproduce the notice required by Section 3 of the API Terms.
+The FAQ shows an older, shorter notice; the API Terms are the binding licence
+agreement, so their wording is used. Non-commercial use, the ban on derivatives and
+sublicensing (Section 1) and TMDB's ownership of its content are reflected in the
+Terms. The bundled logo is displayed without tint or transformation, using
+`ContentScale.Fit` to preserve its proportions.
+
+**Known gap:** Section 1.C of the API Terms forbids caching TMDB information for
+longer than 6 months, but `tmdb_cache` entries currently never expire. This needs a
+separate fix. **Remaining manual task:** compare the bundled logo with an approved
+original on the [logos page](https://www.themoviedb.org/about/logos-attribution)
+in a browser before publication.
 
 Local persistence does not mean that no preference-related information leaves the
 device. Searches, movie IDs and discovery filters reach Cloudflare and then TMDB.
