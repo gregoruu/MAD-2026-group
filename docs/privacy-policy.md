@@ -305,9 +305,7 @@ Policy and its effective date. Earlier versions remain available in the
 
 For questions about this Privacy Policy or your information, contact the Movara team:
 
-- **Email:** [gregor.uustalu@gmail.com](mailto:gregor.uustalu@gmail.com)
-  (Gregor Uustalu), for private privacy-related enquiries and personal data
-  requests.
+- **Email:** TBA, for private privacy-related enquiries and personal data requests.
 - **GitHub:** [open an issue](https://github.com/gregoruu/MAD-2026-group/issues)
   in the project repository for general questions or bug reports. Issues are
   public, so do not include personal information there; use email instead.
