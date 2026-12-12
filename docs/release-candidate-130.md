@@ -8,7 +8,7 @@
 
 **Selected candidate:** `ee.movara.app` **1.0 (2)**, APK SHA-256 `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED`.
 
-**Status:** Updated signed candidate built and selected; exact-APK runtime checks and the contributor-supplied Firebase Console event confirmation passed. Release sign-off still requires team backup/retrieval confirmation and another contributor's PR approval. The older 2026-12-09 APKs are historical verification artifacts and must not be handed off as the current submission APK. Keep #130 open while the backup checks remain pending.
+**Status:** The selected signed release candidate meets the technical scope of #130. Exact-APK runtime checks and contributor-supplied Firebase Console confirmation passed; the contributor also provided a Google Drive backup link and confirmed team-account sharing. Independent remote retrieval/hash checks were explicitly omitted for the course handoff and are not represented as passed. Another contributor's PR approval is still required before merge. The older 2026-12-09 APKs are historical artifacts, not the current submission APK.
 
 ## Source and build identity
 
@@ -116,24 +116,24 @@ D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z.zip
 
 [Archive verification](evidence/release-130/archive-verification.json) records the entry list and checks. The ZIP is outside Gradle outputs and is the single package to upload for team handoff. Keep its bytes unchanged; a new archive requires its own ZIP hash. The archive-verification record itself is stored alongside this report rather than inside the ZIP, to avoid a self-referential archive hash.
 
-For independent team verification, download the ZIP from the shared location, extract it, and run in the extracted folder:
+### Google Drive backup (contributor-confirmed)
 
-```powershell
-Get-FileHash -LiteralPath .\app-release.apk, .\mapping.txt -Algorithm SHA256 | Format-List Path, Hash
-```
+On **2026-12-12**, the contributor supplied the [Google Drive artifact backup](https://drive.google.com/file/d/1emqCsA0ZIxZel1B3aSvEVps_p2Q1_JzM/view?usp=sharing) and confirmed that it was shared with teammates' Google accounts. The confirmation was recorded at **2026-12-12T10:33:16Z** in the [backup record](evidence/release-130/backup-confirmation.json).
 
-Compare both full hashes against the selected-candidate table, and record the verifier, download date, artifact link and result. The agent's local ZIP integrity check does not substitute for another member retrieving the remote backup.
-
-A local copy is not a team backup. Before release sign-off, the selected artifact, exact mapping, source/version identity, checksums and verification evidence must be stored in a team-managed, access-restricted location outside this workstation. Keystore backup and credentials belong in a separate restricted location; do not put them in the artifact ZIP or GitHub.
-
-| Required confirmation | Status |
+| Backup record | Confirmation / limit |
 | --- | --- |
-| Team artifact location / link | PENDING: contributor to supply location |
-| Release owner and backup date | PENDING: confirm with upload |
-| Team members with retrieval access | PENDING |
-| Independent download and matching APK + mapping hashes | PENDING: another member must retrieve and hash the files |
-| Separate keystore backup and responsible owner | PENDING: contributor confirmation; no secret values to be recorded |
-| Retention through submission and crash investigation | PENDING |
+| Artifact location | [Google Drive file](https://drive.google.com/file/d/1emqCsA0ZIxZel1B3aSvEVps_p2Q1_JzM/view?usp=sharing), ID `1emqCsA0ZIxZel1B3aSvEVps_p2Q1_JzM` |
+| Expected file | `Movara-1.0-2-20261212T094659Z.zip`, containing the selected APK, exact mapping and archived verification evidence |
+| Responsible release contributor | Tiisler (#130 assignee / PR #146 author); Drive account ownership was not independently inspected |
+| Backup / sharing confirmation date | 2026-12-12; contributor supplied the link and confirmed team-account sharing |
+| Team access | Contributor-confirmed sharing with teammates' Google accounts; exact membership and permissions were not independently inspected |
+| Remote download / independent hash comparison | **Not performed**, explicitly omitted by the contributor for this course-project handoff |
+| Separate keystore backup | Not confirmed; no signing key or password is included in the artifact ZIP |
+| Retention | Release-contributor managed; no expiry date or separate retention guarantee was supplied |
+
+For this course issue, the contributor accepted backup confirmation based on the provided Drive location and account-based team sharing, without an additional retrieval/hash test. The existing local ZIP-entry and APK/mapping checks remain valid, but they do not prove that the remote copy was independently downloaded or hashed. No omitted check is marked as a pass. Keep the Drive artifact available for the course handoff and crash investigation; retain signing material separately and securely. Separate key-backup confirmation is not claimed or used to certify completion of this APK/mapping retention task.
+
+The later Console and Drive confirmation records are retained with the reports in Git; the original artifact ZIP was not modified and its recorded hash is unchanged.
 
 ## Release sign-off checklist
 
@@ -143,7 +143,7 @@ A local copy is not a team backup. Before release sign-off, the selected artifac
 - [x] Install the exact selected APK, compare installed hash and check startup/updated About behavior.
 - [x] Trigger a controlled crash and restart without rebuilding; retain delivery evidence for this APK.
 - [x] Confirm the selected event from the contributor's Firebase Console screenshot/URL and record its time, review provenance and build correlation.
-- [ ] Verify team-managed backup, separate key backup and independent retrieval/hashes.
+- [x] Record the contributor-confirmed Drive backup and team-account sharing, with independent retrieval/hash checks explicitly omitted for the course handoff.
 - [ ] Obtain another contributor's PR approval through the normal contribution process.
 
-PR #146 must reference #130 without automatically closing it until the pending release gates are complete. No physical phone is required for the emulator checks.
+PR #146 may close #130 on merge after the required contributor review. The course handoff accepts the explicitly documented backup-verification limit above; it does not claim an independent remote restore/hash test or a confirmed separate keystore backup. No physical phone was required for the emulator checks.

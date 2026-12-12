@@ -10,7 +10,7 @@
 
 **Current selected candidate:** `ee.movara.app` **1.0 (2)** from `092ee1607d97c9455b693eb42dee3b20cccd836d`; APK SHA-256 `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED`, mapping SHA-256 `7FBC1B45A6976BF1DC467634348F3D278EAE346AD4985D55CEC5D428B6217D0A`. The [#130 selection and verification report](release-candidate-130.md) is the authoritative current artifact record.
 
-**Status:** The newer candidate includes current main application changes and replaces both older `1.0 (1)` candidates for submission selection. Its own signed build, exact mapping upload, installation, installed-hash checks, normal startup, browserless About-link checks, controlled crash and HTTP 200 transport evidence passed on 2026-12-12. Its Firebase Console event was confirmed from the contributor-supplied screenshot and specific event URL; team-managed backup/retrieval remains pending. See [Handoff](#handoff). Earlier Console screenshots prove deobfuscation only for the historical temporary test APK, not for the selected candidate.
+**Status:** The newer candidate includes current main application changes and replaces both older `1.0 (1)` candidates for submission selection. Its own signed build, exact mapping upload, installation, installed-hash checks, normal startup, browserless About-link checks, controlled crash and HTTP 200 transport evidence passed on 2026-12-12. Its Firebase Console event was confirmed from the contributor-supplied screenshot and specific event URL. The contributor also supplied a Google Drive artifact backup and confirmed team-account sharing; independent remote retrieval/hash checks were explicitly omitted for the course handoff. See [Handoff](#handoff). Earlier Console screenshots prove deobfuscation only for the historical temporary test APK, not for the selected candidate.
 
 ## Historical results (2026-12-09 / 2026-12-11)
 
@@ -341,15 +341,22 @@ Its Android framework stack does not exercise app-frame deobfuscation, so no
 new app-frame deobfuscation result is claimed. The older test-button screenshot
 is not used as this candidate's Console evidence.
 
-### Retention and team backup (pending)
+### Retention and team backup (contributor-confirmed)
 
-Local candidate retention and archive integrity are documented in #130. Final
-sign-off still requires a team-managed, access-restricted backup outside this
-workstation, with artifact link, owner, backup date, team retrieval access,
-independently downloaded matching APK/mapping SHA-256 hashes, and an agreed
-retention period. The signing key and credentials require a separate restricted
-backup. Record confirmations in the [#130 backup table](release-candidate-130.md#retention-and-team-backup);
-no backup or access confirmation is assumed from a local path.
+On **2026-12-12**, the contributor supplied the [Google Drive artifact backup](https://drive.google.com/file/d/1emqCsA0ZIxZel1B3aSvEVps_p2Q1_JzM/view?usp=sharing)
+and confirmed sharing with teammates' Google accounts. The expected upload is
+`Movara-1.0-2-20261212T094659Z.zip`, containing the selected APK, exact mapping
+and archived verification evidence. See the [backup record](evidence/release-130/backup-confirmation.json)
+and [#130 retention section](release-candidate-130.md#retention-and-team-backup)
+for the responsible release contributor, confirmation date, link and local hashes.
+
+The contributor explicitly chose to omit independent remote download/hash checks
+for this course handoff. This report accepts the contributor's backup/access
+confirmation for the course artifact-retention task; no independent retrieval,
+remote-byte comparison or Drive permissions inspection is claimed. The existing
+local artifact and ZIP integrity checks remain separate evidence. A separate
+keystore backup has not been confirmed and is not asserted; signing keys and
+passwords are not in the artifact ZIP and should be retained separately.
 
 Historical recovery context is unchanged: at the 2026-12-11 follow-up both
 2026-12-09 retention directories were empty. The `39AE71...` APK and its exact
@@ -368,8 +375,10 @@ explain the team-backup requirement; they do not change the new artifact identit
   without rebuilding or substituting the APK.
 - [x] Confirm the selected Console event from the contributor's screenshot/URL;
   record displayed version/time, review provenance and report-ID correlation.
-- [ ] Confirm team backup, separate key backup and independent retrieval/hashes.
+- [x] Record contributor-confirmed Drive artifact backup and team access; explicitly document that independent retrieval/hash checks were omitted and separate key backup was not confirmed.
 
-Final release sign-off for #124/#130 remains pending the unchecked items. A
-replacement APK requires its own mapping and verification again. Historical
-logs and screenshots remain evidence only for their recorded builds.
+The selected candidate's artifact verification and course backup record are
+complete within the explicitly accepted limits above. Normal PR review and
+approval are still required. A replacement APK requires its own mapping and
+verification again. Historical logs and screenshots remain evidence only for
+their recorded builds.
