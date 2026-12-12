@@ -1,0 +1,48 @@
+Selected APK: 3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED
+Package/version: ee.movara.app / 1.0 (2)
+Device: Pixel_6 AVD, Android 14 / API 34, emulator-5556.
+The original AVD was not cleared. A separate temporary userdata image initialized from the installed API 34 system image was used after the original AVD's different signing identity rejected the first update attempt.
+
+Command:
+android --sdk=D:/Android/Sdk run --device=emulator-5556 --apks=D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z/app-release.apk
+Exit code: 0
+Output:
+Standard Install: Sent 3.20 MB (1 APK)
+
+Command:
+$ErrorActionPreference = 'Stop'
+$rcInstalledLine = (& adb -s emulator-5556 shell pm path ee.movara.app | Select-Object -First 1).Trim()
+if (-not $rcInstalledLine.StartsWith('package:')) { throw 'Candidate package not installed.' }
+$rcInstalledPath = $rcInstalledLine.Substring(8)
+if ($rcInstalledPath -notmatch '^/data/app/[A-Za-z0-9_~./+=-]+/base\.apk$') { throw 'Unexpected installed APK path.' }
+$rcInstalledDigest = (& adb -s emulator-5556 shell sha256sum $rcInstalledPath).Split(' ')[0].ToUpperInvariant()
+if ($rcInstalledDigest -ne '3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED') { throw 'Installed APK hash differs from selected artifact.' }
+[pscustomobject]@{ RecordedUTC = [DateTime]::UtcNow.ToString('o'); Device = 'emulator-5556'; Model = ((& adb -s emulator-5556 shell getprop ro.product.model) -join '').Trim(); Android = ((& adb -s emulator-5556 shell getprop ro.build.version.release) -join '').Trim(); API = ((& adb -s emulator-5556 shell getprop ro.build.version.sdk) -join '').Trim(); InstalledApkSHA256 = $rcInstalledDigest; MatchesSelectedArtifact = $true } | ConvertTo-Json
+& adb -s emulator-5556 shell dumpsys package ee.movara.app | Select-String -Pattern 'versionCode=|versionName=|pkgFlags=|^\s*flags=\['
+& adb -s emulator-5556 shell am force-stop ee.movara.app
+& adb -s emulator-5556 shell am start -W -n ee.movara.app/.MainActivity
+Exit code: 0
+Output:
+{
+    "RecordedUTC":  "2026-12-12T09:54:53.4516385Z",
+    "Device":  "emulator-5556",
+    "Model":  "sdk_gphone64_x86_64",
+    "Android":  "14",
+    "API":  "34",
+    "InstalledApkSHA256":  "3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED",
+    "MatchesSelectedArtifact":  true
+}
+
+    versionCode=2 minSdk=26 targetSdk=37
+    versionName=1.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE
+PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+Starting: Intent { cmp=ee.movara.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: ee.movara.app/.MainActivity
+TotalTime: 863
+WaitTime: 887
+Complete

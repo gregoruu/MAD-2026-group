@@ -1,108 +1,145 @@
-# Signed release candidate (#130)
+# Release candidate selection and verification (#130)
 
 **Issue:** [Build Signed Release Candidate APK/AAB](https://github.com/gregoruu/MAD-2026-group/issues/130)
 
-**Date:** 2026-12-09
+**Updated:** 2026-12-12
 
 **Branch:** `chore/130-build-signed-release-candidate`
 
-**Source baseline:** `9ce5e0b32c80f6b124b2d6174d6562c868d07ef5`
+**Selected candidate:** `ee.movara.app` **1.0 (2)**, APK SHA-256 `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED`.
 
-**Status:** A signed, production-configured APK is available for course testing and submission. The final build, mapping upload, APK signature, packaged metadata and archive integrity checks passed. Installation and device smoke testing remain separate checks; no device was connected during this verification.
+**Status:** Updated signed candidate built and selected; release sign-off is pending the checks explicitly marked PENDING below. The older 2026-12-09 APKs are historical verification artifacts and must not be handed off as the current submission APK. Do not close #130 while final runtime/Console evidence or team backup confirmation remains pending.
 
-## Release configuration and evidence
+## Source and build identity
 
-| Setting | Release value | Verification |
-| --- | --- | --- |
-| Application ID | `ee.movara.app` | Final APK analyzed with Android CLI and AAPT2 |
-| Version name / code | `1.0` / `1` | Final APK analyzed with Android CLI and AAPT2 |
-| Minimum / target SDK | `26` / `37` | Final APK manifest inspected with AAPT2 |
-| TMDB base URL | `https://movara-tmdb-proxy-production.movara.workers.dev/` | Release Gradle configuration and existing release security unit tests |
-| Debuggable | `false` | Release security unit tests; final manifest has no `android:debuggable` attribute, so Android's default is false |
-| HTTP logging | `false` | Existing release security unit test checks constants and an actual mocked HTTP request emits no HTTP logs |
-| R8 / resource shrinking | Both enabled | Final `minifyReleaseWithR8` and resource optimization tasks succeeded; nonempty mapping archived |
-| Crashlytics collection | Enabled | Final APK manifest contains `firebase_crashlytics_collection_enabled=true` |
-| Crashlytics mapping upload | Enabled | Final `uploadCrashlyticsMappingFileRelease` task succeeded |
+The branch incorporates `origin/main` at `ee60c920b422a32a027dfab4381049af09c3a22b`, including PR #152's Privacy Policy link and safe link-opening behavior, the later Terms of Service link and other merged app fixes. The additional app configuration change increases `versionCode` from 1 to 2 so this candidate is distinguishable from the older `1.0 (1)` APKs. The version name remains `1.0`.
 
-`proguard-rules.pro` preserves `SourceFile` and `LineNumberTable` for decoded crash reports. Tracked application code and the version were unchanged for this task. The pre-existing untracked `gradle/gradle-daemon-jvm.properties` was retained and was present during both builds.
-
-## Signing identity
-
-The contributor created and locally configured a new key for the course release. The project's existing Gradle signing configuration loaded it successfully. `git check-ignore -- local.properties` confirmed that the local signing configuration is ignored. No password value was displayed or copied into this report.
-
-The final APK passed Android SDK Build-Tools 36.0.0 `apksigner verify --verbose --print-certs`, exit code 0:
-
-| Property | Result |
+| Field | Selected candidate |
 | --- | --- |
-| Verification | `Verifies` |
-| Signature scheme | APK Signature Scheme v2 verified |
-| Signers | 1 |
-| Key | RSA, 2048 bits |
-| Certificate SHA-256 | `6dbdbf06451128173b1de525b1675385eb6b6dd7958ca0a8eee5eab910d0e920` |
+| Source commit | `092ee1607d97c9455b693eb42dee3b20cccd836d` |
+| Uncommitted application-source changes at build | None |
+| Package / version | `ee.movara.app` / `1.0 (2)` |
+| Minimum / target SDK | `26` / `37` |
+| APK size | 3,359,429 bytes |
+| APK SHA-256 | `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED` |
+| Mapping size | 47,441,694 bytes |
+| Mapping SHA-256 | `7FBC1B45A6976BF1DC467634348F3D278EAE346AD4985D55CEC5D428B6217D0A` |
+| R8 `pg_map_id` | `1e7c81fd26c54e85859c024521230bf3a140bbb821fa367779aa82072c40f454` |
+| APK Crashlytics mapping resource ID | `e950ba9fa63f4d10a27e059c5099e5cd` |
+| Firebase release registration | `movara-a9a67`, `1:72438534184:android:ca3f5e5d9acbca3df9e51d` |
+| Signing certificate SHA-256 | `6dbdbf06451128173b1de525b1675385eb6b6dd7958ca0a8eee5eab910d0e920` |
 
-Retain this keystore and its passwords securely, with a backup, for later course releases. An existing `ee.movara.app` installation signed with another key generally must be uninstalled before this APK can be installed, losing that installation's local data. The separate `ee.movara.app.staging` installation can remain. See [Android's signing documentation](https://developer.android.com/studio/publish/app-signing).
+The full mapping-file hash, R8 map ID and Crashlytics mapping resource ID are separate identifiers; they must not be substituted for one another. See the [artifact identity](evidence/release-130/artifact-identity.json), [mapping header](evidence/release-130/mapping-header.txt) and [APK resource inspection](evidence/release-130/apk-metadata.txt).
 
-The existing [signing guide](../frontend/README.md#signing-a-release-build) documents the four `RELEASE_KEYSTORE_*` / `RELEASE_KEY_*` settings. They belong in the ignored root `local.properties` or environment variables. Use Java properties escaping and forward slashes in property-file paths.
+The pre-existing, untracked `gradle/gradle-daemon-jvm.properties` was retained during the build. Signing settings were read locally by the existing Gradle configuration. Keystore and password values are not part of this documentation or the artifact archive.
 
-## Build and verification results
+## Build and configuration verification
 
-Preparation command, from the repository root:
-
-```powershell
-.\gradlew.bat :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease -PuploadCrashlyticsMapping=false --console=plain
-```
-
-Passed on 2026-12-09, exit code 0: `BUILD SUCCESSFUL in 1m 59s` (67 actionable tasks: 25 executed, 42 up-to-date). Release unit tests, release lint, R8 and resource optimization completed successfully. Live TMDB tests were not enabled. This earlier verification package was unsigned and mapping upload was disabled; it is not the final candidate.
-
-After the contributor configured the new key, the final command was:
-
-```powershell
-.\gradlew.bat :app:assembleRelease --console=plain
-```
-
-Passed, exit code 0: `BUILD SUCCESSFUL in 57s` (58 actionable tasks: 20 executed, 38 up-to-date). `checkReleaseSigning`, `validateSigningRelease`, `minifyReleaseWithR8`, resource optimization, package creation and `uploadCrashlyticsMappingFileRelease` succeeded. The final command kept mapping upload enabled, as required for distributed builds. The application source was the same as in the preparation checks; signing and upload configuration changed locally.
-
-Post-build commands:
+Run from the repository root:
 
 ```powershell
-android analyze --analysis=basic --format=json frontend/app/build/outputs/apk/release/app-release.apk
-& 'D:/Android/Sdk/build-tools/36.0.0/apksigner.bat' verify --verbose --print-certs frontend/app/build/outputs/apk/release/app-release.apk
-& 'D:/Android/Sdk/build-tools/36.0.0/aapt2.exe' dump xmltree frontend/app/build/outputs/apk/release/app-release.apk --file AndroidManifest.xml
-adb devices -l
+.\gradlew.bat :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease -PuploadCrashlyticsMapping=true --console=plain
 ```
 
-Android CLI, signature verification and manifest analysis succeeded. `adb devices -l` returned no connected devices. The IDE file tools exclude the generated build directory; APK metadata was therefore inspected using the Android binary analysis tools above. Generated text reports and mapping contents were not read through the excluded file tools.
+The 2026-12-12 run passed with exit code 0: **BUILD SUCCESSFUL in 2m 16s**, 69 actionable tasks (44 executed, 25 up-to-date). The [build log](evidence/release-130/build-log.txt) records release unit tests, lint, R8, resource optimization and successful `uploadCrashlyticsMappingFileRelease`. Live TMDB tests were not enabled. The exact APK/mapping pair was copied out of Gradle outputs immediately after the build; retained-copy hashes match the outputs. Runtime tests use that retained APK, without rebuilding it.
 
-## Final artifacts and retention
+| Check | Result / evidence |
+| --- | --- |
+| Production API URL | `https://movara-tmdb-proxy-production.movara.workers.dev/`; release configuration and existing release security unit tests passed |
+| HTTP logging disabled | Existing release security unit test checks constants and an actual mocked HTTP request emits no HTTP logs |
+| Non-debuggable | Release security tests passed; the packaged manifest has no `android:debuggable` attribute (Android default: false) |
+| R8 and resource shrinking | Enabled; minification and resource optimization completed successfully; nonempty exact mapping retained |
+| Signature | `apksigner verify --verbose --print-certs`: exit 0, APK Signature Scheme v2 verified, one RSA 2048-bit signer |
+| Package and version | AAPT2 verified `ee.movara.app`, version name `1.0`, code `2` |
+| Crashlytics collection | Packaged manifest contains `firebase_crashlytics_collection_enabled=true` |
+| Firebase registration / mapping resource | Read from the retained APK's compiled resources; identifiers listed above |
+| Mapping upload | Enabled explicitly; upload task succeeded for this build |
+| Temporary test-button code | Production source scan found none of the earlier test-button labels or verification crash methods |
 
-Build outputs:
+[Signature verification](evidence/release-130/signature-verification.txt) and [APK metadata](evidence/release-130/apk-metadata.txt) record the actual post-build commands and output. SDK Java native-access and staging optimization warnings did not fail the release checks.
 
-- APK: `frontend/app/build/outputs/apk/release/app-release.apk`
-- Matching R8 mapping: `frontend/app/build/outputs/mapping/release/mapping.txt`
+## Exact-APK runtime verification
 
-The exact pair was archived outside the repository at:
+The selected APK was installed on the Pixel 6 / Android 14 (API 34) emulator, serial `emulator-5556`, using a separate temporary userdata image initialized from the installed API 34 system image. The original AVD's differently signed Movara installation was left intact. No physical phone was used.
+
+| Exact-candidate runtime check | Result |
+| --- | --- |
+| Install and cold startup | PASS; Android CLI installation succeeded; explicit cold launch returned `Status: ok` |
+| Installed APK identity | PASS before and after the crash; device SHA-256 matched `3049E56D...13ED` exactly |
+| Device release flags | PASS; version code 2 and no `DEBUGGABLE` flag |
+| Onboarding / Home | PASS for this smoke check; skipped onboarding and observed Home with loaded movie data |
+| Updated About content | Privacy Policy and Terms of Service links present in this APK |
+| No browser available | Disabled Chrome only in the isolated test image; resolver returned `No activity found`; tapped Privacy Policy, TMDB and Terms links, checking the UI after each; app remained in About and PID stayed `5239`. Restored Chrome afterwards. |
+| Controlled fatal crash | PASS; ADB induced `android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash` at **2026-12-12T10:00:09.416Z** (12:00:09.416 Europe/Tallinn) |
+| Runtime build correlation | SDK logged mapping resource ID `e950ba9fa63f4d10a27e059c5099e5cd`, matching this APK |
+| Crash transport | Report `6B1D1B1F002E00011A8EA13F9A63383B` queued; Crashlytics reports backend returned **HTTP 200 at 10:00:12.833 UTC** |
+| Restart | Android restarted crash PID `6798` as PID `6890`; a subsequent explicit cold restart also returned `Status: ok` |
+| Rebuild / crash-button injection | Neither used; all runtime checks used the retained APK |
+
+Evidence: [installation and startup](evidence/release-130/installation-and-startup.txt), [browserless link checks](evidence/release-130/browserless-links.txt), [controlled crash and transport](evidence/release-130/controlled-crash.txt), [post-crash APK identity](evidence/release-130/post-crash-identity.txt), and screenshots of [Privacy](evidence/release-130/about-privacy.png), [Privacy + Terms](evidence/release-130/about-terms.png) and [post-crash startup](evidence/release-130/post-crash-startup.png). Logcat timestamps use device offset `+0200`; the evidence records the checked offset and UTC equivalents. Diagnostic tag levels were restored to INFO after verification. This was a targeted smoke test, not a full end-to-end regression suite.
+
+**Firebase Console confirmation: PENDING.** Transport acceptance is verified above, but Console visibility was not inspected by the agent. In the [release dashboard](https://console.firebase.google.com/project/movara-a9a67/crashlytics/app/android:ee.movara.app/issues), locate `CrashedByAdbException` / `shell-induced crash`, version **1.0 (2)**, at **2026-12-12T10:00:09Z** (12:00:09 Europe/Tallinn). Record the event URL, visible version/time, reviewer and inspection time; retain event/stack evidence. The report ID and mapping resource ID above identify the runtime check. A framework-only ADB exception does not by itself exercise deobfuscation of an app-defined frame, so no new app-frame deobfuscation result is claimed.
+
+## Relationship to the earlier candidates
+
+| APK | Source / version | Role and limits |
+| --- | --- | --- |
+| `EF7A74B7961973A388A067766112D07A546451788004F5373314881C6CAA23CC` | `9ce5e0b...`, `1.0 (1)` | Earlier #130 build, retained at `D:/Android/Movara-releases/Movara-1.0-1-20261209T152620Z.zip`; signature/configuration checked, no installation or runtime check. Superseded; not for submission. |
+| `39AE71AD859AA6A4C9E3738EEEA64137C17E6C04A468DF2AE6283CC682FB7CB5` | `9ce5e0b...`, `1.0 (1)` | #124 verification candidate after temporary button removal. Its installation, startup, exact mapping upload and crash transport evidence remain historical evidence for that APK only. Superseded; not for submission. |
+| `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED` | `092ee160...`, `1.0 (2)` | The single selected candidate in this report; contains the newer application changes. Final approval awaits the remaining checks below. |
+
+The earlier temporary #124 test-button APK and its Console deobfuscation screenshot are also not the selected artifact. See the [#124 report](crashlytics-verification-124.md) for historical identities and evidence. This report is the authoritative current artifact selection for both #130 and #124.
+
+## Retention and team backup
+
+Local retained pair, recorded at **2026-12-12T09:47:00Z**:
 
 ```text
-D:/Android/Movara-releases/Movara-1.0-1-20261209T152620Z.zip
+D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z/app-release.apk
+D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z/mapping.txt
 ```
 
-Archive creation time in the filename is **2026-12-09 15:26:20 UTC** (17:26:20 Europe/Tallinn). It contains exactly `app-release.apk` and `mapping.txt`. Both ZIP entries were independently hashed from their decompressed streams; each hash matched its original build output. Later builds or `clean` cannot overwrite this archive. Keep a separate backup of this archive and the signing key.
+The local handoff ZIP was created and checked at **2026-12-12T10:06:52Z**:
 
-| File | Bytes | SHA-256 |
-| --- | --- | --- |
-| `app-release.apk` | 3,351,573 | `EF7A74B7961973A388A067766112D07A546451788004F5373314881C6CAA23CC` |
-| `mapping.txt` | 47,292,970 | `943AB8ACC0C35A8BCD6EB825D792ED59BF859E3BBD055A47494CFC59425EF24A` |
-| Release ZIP | — | `EC1203D6EC0A79262624FDB807D7EDBCD47DB86102437FEC49920500D90AF327` |
+```text
+D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z.zip
+```
 
-Use the archived APK for handoff. Do not rebuild and substitute a new APK while retaining the old mapping; a crash report requires the mapping from the exact distributed build. The course artifact is an APK; #130 allows APK or AAB, and no AAB was needed for direct installation.
+- Size: **8,519,469 bytes**.
+- ZIP SHA-256: `43D45994D13A8E04F2D78D76D0E2E2595CE5CC2A5D062EFF2288D01343B0A0AC`.
+- Contents: the selected `app-release.apk`, its exact `mapping.txt`, and `verification-evidence/` with source identity, build/upload log, signature/metadata, runtime checks and screenshots.
+- Both artifact entries were independently hashed from decompressed ZIP streams and matched the selected APK/mapping hashes above. Only the expected artifact and evidence paths were present.
 
-## Device handoff and limitations
+[Archive verification](evidence/release-130/archive-verification.json) records the entry list and checks. The ZIP is outside Gradle outputs and is the single package to upload for team handoff. Keep its bytes unchanged; a new archive requires its own ZIP hash. The archive-verification record itself is stored alongside this report rather than inside the ZIP, to avoid a self-referential archive hash.
 
-1. Install the archived APK on a phone or emulator. If a signing conflict requires removing an old installation, preserve any needed data first.
-2. Verify startup, onboarding if applicable, Home, search, movie details, saved films and settings. Record the device/OS and actual results in the release testing ticket.
-3. Where Crashlytics runtime verification is required, record Firebase Console evidence separately. A successful mapping upload does not prove that a crash report reached Firebase. Do not add a deliberate crash action to the final distributed candidate.
-4. Review the report and PR through the normal contribution process; another contributor must approve before merge.
+For independent team verification, download the ZIP from the shared location, extract it, and run in the extracted folder:
 
-No device installation, runtime crash-report delivery check, commit, push or GitHub issue update was performed during this verification.
+```powershell
+Get-FileHash -LiteralPath .\app-release.apk, .\mapping.txt -Algorithm SHA256 | Format-List Path, Hash
+```
 
-The backend verification report separately records a discovery sorting discrepancy (33/34 checks on 2026-12-07); see [#122 verification](production-backend-verification-122.md). This APK build does not resolve or retest that finding.
+Compare both full hashes against the selected-candidate table, and record the verifier, download date, artifact link and result. The agent's local ZIP integrity check does not substitute for another member retrieving the remote backup.
+
+A local copy is not a team backup. Before release sign-off, the selected artifact, exact mapping, source/version identity, checksums and verification evidence must be stored in a team-managed, access-restricted location outside this workstation. Keystore backup and credentials belong in a separate restricted location; do not put them in the artifact ZIP or GitHub.
+
+| Required confirmation | Status |
+| --- | --- |
+| Team artifact location / link | PENDING: contributor to supply location |
+| Release owner and backup date | PENDING: confirm with upload |
+| Team members with retrieval access | PENDING |
+| Independent download and matching APK + mapping hashes | PENDING: another member must retrieve and hash the files |
+| Separate keystore backup and responsible owner | PENDING: contributor confirmation; no secret values to be recorded |
+| Retention through submission and crash investigation | PENDING |
+
+## Release sign-off checklist
+
+- [x] Integrate current main application changes and select one identified candidate.
+- [x] Build signed release, run release unit tests and lint, verify signature and packaged metadata.
+- [x] Retain and upload the selected build's exact R8 mapping.
+- [x] Install the exact selected APK, compare installed hash and check startup/updated About behavior.
+- [x] Trigger a controlled crash and restart without rebuilding; retain delivery evidence for this APK.
+- [ ] Confirm the corresponding event in Firebase Console and record its URL, timestamp and build identity.
+- [ ] Verify team-managed backup, separate key backup and independent retrieval/hashes.
+- [ ] Obtain another contributor's PR approval through the normal contribution process.
+
+PR #146 must reference #130 without automatically closing it until the pending release gates are complete. No physical phone is required for the emulator checks.

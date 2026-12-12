@@ -1,0 +1,18 @@
+{
+  "SourceCommit": "092ee1607d97c9455b693eb42dee3b20cccd836d",
+  "MainCommit": "ee60c920b422a32a027dfab4381049af09c3a22b",
+  "CandidateDirectory": "D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z",
+  "RecordedUTC": "2026-12-12T09:47:00.5686429Z",
+  "ApkBytes": 3359429,
+  "ApkSHA256": "3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED",
+  "MappingBytes": 47441694,
+  "MappingSHA256": "7FBC1B45A6976BF1DC467634348F3D278EAE346AD4985D55CEC5D428B6217D0A",
+  "RetainedCopiesMatch": true,
+  "Package": "ee.movara.app",
+  "VersionName": "1.0",
+  "VersionCode": 2,
+  "CertificateSHA256": "6dbdbf06451128173b1de525b1675385eb6b6dd7958ca0a8eee5eab910d0e920",
+  "CrashlyticsResourceMappingID": "e950ba9fa63f4d10a27e059c5099e5cd",
+  "R8MapID": "1e7c81fd26c54e85859c024521230bf3a140bbb821fa367779aa82072c40f454",
+  "FirebaseAppID": "1:72438534184:android:ca3f5e5d9acbca3df9e51d"
+}
