@@ -8,7 +8,7 @@
 
 **Selected candidate:** `ee.movara.app` **1.0 (2)**, APK SHA-256 `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED`.
 
-**Status:** Updated signed candidate built and selected; release sign-off is pending the checks explicitly marked PENDING below. The older 2026-12-09 APKs are historical verification artifacts and must not be handed off as the current submission APK. Do not close #130 while final runtime/Console evidence or team backup confirmation remains pending.
+**Status:** Updated signed candidate built and selected; exact-APK runtime checks and the contributor-supplied Firebase Console event confirmation passed. Release sign-off still requires team backup/retrieval confirmation and another contributor's PR approval. The older 2026-12-09 APKs are historical verification artifacts and must not be handed off as the current submission APK. Keep #130 open while the backup checks remain pending.
 
 ## Source and build identity
 
@@ -78,7 +78,11 @@ The selected APK was installed on the Pixel 6 / Android 14 (API 34) emulator, se
 
 Evidence: [installation and startup](evidence/release-130/installation-and-startup.txt), [browserless link checks](evidence/release-130/browserless-links.txt), [controlled crash and transport](evidence/release-130/controlled-crash.txt), [post-crash APK identity](evidence/release-130/post-crash-identity.txt), and screenshots of [Privacy](evidence/release-130/about-privacy.png), [Privacy + Terms](evidence/release-130/about-terms.png) and [post-crash startup](evidence/release-130/post-crash-startup.png). Logcat timestamps use device offset `+0200`; the evidence records the checked offset and UTC equivalents. Diagnostic tag levels were restored to INFO after verification. This was a targeted smoke test, not a full end-to-end regression suite.
 
-**Firebase Console confirmation: PENDING.** Transport acceptance is verified above, but Console visibility was not inspected by the agent. In the [release dashboard](https://console.firebase.google.com/project/movara-a9a67/crashlytics/app/android:ee.movara.app/issues), locate `CrashedByAdbException` / `shell-induced crash`, version **1.0 (2)**, at **2026-12-12T10:00:09Z** (12:00:09 Europe/Tallinn). Record the event URL, visible version/time, reviewer and inspection time; retain event/stack evidence. The report ID and mapping resource ID above identify the runtime check. A framework-only ADB exception does not by itself exercise deobfuscation of an app-defined frame, so no new app-frame deobfuscation result is claimed.
+**Firebase Console confirmation: PASS (contributor-supplied evidence).** The contributor supplied the [specific Console event](https://console.firebase.google.com/project/movara-a9a67/crashlytics/app/android:ee.movara.app/issues/60b276352ba43b1763298aa997723cd1?time=7d&types=crash&versions=1.0%20(2);1.0%20(1)&sessionEventKey=6B1D1B1F002E00011A8EA13F9A63383B_2296800803233022346) and a screenshot of its selected event/stack. The assistant reviewed that evidence at **2026-12-12T10:19:35Z**; it did not independently access the authenticated Console.
+
+The screenshot shows **version 1.0 (2)**, Android **14**, model **Sdk_gphone64_x86_64**, event time **Dec 12, 2026, 12:00:09 PM**, and fatal `android.app.RemoteServiceException$CrashedByAdbException` with message `shell-induced crash`. The visible top frame is `android.app.ActivityThread.throwRemoteServiceException (ActivityThread.java:2090)`. The URL's `sessionEventKey` begins with **`6B1D1B1F002E00011A8EA13F9A63383B`**, exactly matching the report ID in the selected APK's runtime log. This correlates the displayed event with the 10:00:09 UTC controlled crash, rather than an older APK's event. Although the URL includes filters for both `1.0 (2)` and `1.0 (1)`, the selected event row visibly shows `1.0 (2)`.
+
+The [Console confirmation record](evidence/release-130/console-confirmation.json) preserves the event URL, visible fields, source of evidence, review time and report-ID correlation. The original screenshot was supplied in chat; it is not included as a repository image. This confirmation was recorded after the local ZIP was created, so the existing ZIP and its hash remain unchanged; retain this supplemental record with the team handoff evidence. The visible stack contains Android framework frames and does not exercise deobfuscation of an app-defined frame; no new app-frame deobfuscation result is claimed.
 
 ## Relationship to the earlier candidates
 
@@ -138,7 +142,7 @@ A local copy is not a team backup. Before release sign-off, the selected artifac
 - [x] Retain and upload the selected build's exact R8 mapping.
 - [x] Install the exact selected APK, compare installed hash and check startup/updated About behavior.
 - [x] Trigger a controlled crash and restart without rebuilding; retain delivery evidence for this APK.
-- [ ] Confirm the corresponding event in Firebase Console and record its URL, timestamp and build identity.
+- [x] Confirm the selected event from the contributor's Firebase Console screenshot/URL and record its time, review provenance and build correlation.
 - [ ] Verify team-managed backup, separate key backup and independent retrieval/hashes.
 - [ ] Obtain another contributor's PR approval through the normal contribution process.
 

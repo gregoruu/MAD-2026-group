@@ -10,7 +10,7 @@
 
 **Current selected candidate:** `ee.movara.app` **1.0 (2)** from `092ee1607d97c9455b693eb42dee3b20cccd836d`; APK SHA-256 `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED`, mapping SHA-256 `7FBC1B45A6976BF1DC467634348F3D278EAE346AD4985D55CEC5D428B6217D0A`. The [#130 selection and verification report](release-candidate-130.md) is the authoritative current artifact record.
 
-**Status:** The newer candidate includes current main application changes and replaces both older `1.0 (1)` candidates for submission selection. Its own signed build, exact mapping upload, installation, installed-hash checks, normal startup, browserless About-link checks, controlled crash and HTTP 200 transport evidence passed on 2026-12-12. Its Firebase Console event confirmation and team-managed backup/retrieval remain pending; see [Handoff](#handoff). Earlier Console screenshots prove deobfuscation only for the historical temporary test APK, not for the selected candidate.
+**Status:** The newer candidate includes current main application changes and replaces both older `1.0 (1)` candidates for submission selection. Its own signed build, exact mapping upload, installation, installed-hash checks, normal startup, browserless About-link checks, controlled crash and HTTP 200 transport evidence passed on 2026-12-12. Its Firebase Console event was confirmed from the contributor-supplied screenshot and specific event URL; team-managed backup/retrieval remains pending. See [Handoff](#handoff). Earlier Console screenshots prove deobfuscation only for the historical temporary test APK, not for the selected candidate.
 
 ## Historical results (2026-12-09 / 2026-12-11)
 
@@ -320,16 +320,26 @@ report `6B1D1B1F002E00011A8EA13F9A63383B`. Runtime mapping resource ID
 backend returned HTTP 200 at 10:00:12.833 UTC. All checks used the retained APK,
 without adding a button or rebuilding it.
 
-### Console confirmation (pending for the current candidate)
+### Console confirmation (verified for the current candidate)
 
-In the [release dashboard](https://console.firebase.google.com/project/movara-a9a67/crashlytics/app/android:ee.movara.app/issues),
-locate **version 1.0 (2)** and the event time/message above. Record its event URL,
-visible package/version/time, reviewer and inspection time, and retain event/stack
-evidence in the #130 record. This session has no authenticated Console tool.
-HTTP 200 proves transport acceptance, not independent Console visibility.
-A framework-only ADB stack also does not exercise app-frame deobfuscation; no
-new app-frame deobfuscation claim is made. Do not use the older `#124` test-button
-screenshot as this candidate's Console evidence.
+The contributor supplied the [specific Console event](https://console.firebase.google.com/project/movara-a9a67/crashlytics/app/android:ee.movara.app/issues/60b276352ba43b1763298aa997723cd1?time=7d&types=crash&versions=1.0%20(2);1.0%20(1)&sessionEventKey=6B1D1B1F002E00011A8EA13F9A63383B_2296800803233022346)
+and its event/stack screenshot. The assistant reviewed the supplied evidence at
+**2026-12-12T10:19:35Z**. The selected row shows **1.0 (2)**, Android **14**,
+**Sdk_gphone64_x86_64**, and **Dec 12, 2026, 12:00:09 PM**. The visible fatal
+exception is `CrashedByAdbException: shell-induced crash`, with top frame
+`ActivityThread.throwRemoteServiceException (ActivityThread.java:2090)`.
+The URL's event key contains report ID `6B1D1B1F002E00011A8EA13F9A63383B`,
+matching the selected candidate's runtime evidence exactly.
+
+See the [Console evidence record](evidence/release-130/console-confirmation.json)
+and [#130 runtime section](release-candidate-130.md#exact-apk-runtime-verification)
+for the event URL, displayed fields, evidence provenance and build correlation.
+The screenshot was supplied in chat; the repository contains the transcription
+and event link, not a copied image. This is a review of contributor-supplied
+Console evidence, not independent authenticated Console access by the agent.
+Its Android framework stack does not exercise app-frame deobfuscation, so no
+new app-frame deobfuscation result is claimed. The older test-button screenshot
+is not used as this candidate's Console evidence.
 
 ### Retention and team backup (pending)
 
@@ -356,8 +366,8 @@ explain the team-backup requirement; they do not change the new artifact identit
   and non-debuggable state, startup and updated About behavior.
 - [x] Trigger a controlled crash and verify restart plus transport acceptance
   without rebuilding or substituting the APK.
-- [ ] Confirm the corresponding event in Console and record the URL, timestamp,
-  reviewer and build correlation in the #130 record.
+- [x] Confirm the selected Console event from the contributor's screenshot/URL;
+  record displayed version/time, review provenance and report-ID correlation.
 - [ ] Confirm team backup, separate key backup and independent retrieval/hashes.
 
 Final release sign-off for #124/#130 remains pending the unchecked items. A
