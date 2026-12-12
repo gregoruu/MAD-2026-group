@@ -1,0 +1,28 @@
+﻿Reusing configuration cache.
+
+> Task :app:dependencyInsight
+com.google.firebase:firebase-crashlytics:21.1.0 (by constraint)
+  Variant runtime:
+    | Attribute Name                                  | Provided     | Requested    |
+    |-------------------------------------------------|--------------|--------------|
+    | org.gradle.libraryelements                      | jar          |              |
+    | org.gradle.status                               | release      |              |
+    | org.gradle.category                             | library      | library      |
+    | org.gradle.usage                                | java-runtime | java-runtime |
+    | com.android.build.api.attributes.AgpVersionAttr |              | 9.1.1        |
+    | com.android.build.api.attributes.BuildTypeAttr  |              | staging      |
+    | org.gradle.jvm.environment                      |              | android      |
+    | org.jetbrains.kotlin.platform.type              |              | androidJvm   |
+
+com.google.firebase:firebase-crashlytics:21.1.0
+\--- com.google.firebase:firebase-bom:35.2.0
+     \--- stagingRuntimeClasspath
+
+com.google.firebase:firebase-crashlytics -> 21.1.0
+\--- stagingRuntimeClasspath
+
+A web-based, searchable dependency report is available by adding the --scan option.
+
+BUILD SUCCESSFUL in 1s
+1 actionable task: 1 executed
+Configuration cache entry reused.

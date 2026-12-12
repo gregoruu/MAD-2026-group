@@ -1,0 +1,27 @@
+﻿diff --git a/frontend/app/src/main/kotlin/ee/movara/app/MainActivity.kt b/frontend/app/src/main/kotlin/ee/movara/app/MainActivity.kt
+index d6dc850..e09dcfa 100644
+--- a/frontend/app/src/main/kotlin/ee/movara/app/MainActivity.kt
++++ b/frontend/app/src/main/kotlin/ee/movara/app/MainActivity.kt
+@@ -41,5 +41,22 @@ class MainActivity : ComponentActivity() {
+         }
+       }
+     }
++
++    // Temporary verification for issue #124.
++    val crashButton = android.widget.Button(this).apply {
++      text = "TEST CRASH #124"
++      setOnClickListener {
++        throw RuntimeException("Movara Crashlytics release verification #124")
++      }
++    }
++
++    addContentView(
++      crashButton,
++      android.widget.FrameLayout.LayoutParams(
++        android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
++        android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
++        android.view.Gravity.CENTER
++      )
++    )
+   }
+ }
