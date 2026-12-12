@@ -391,7 +391,7 @@ can remain available. Home uses the same proxy endpoints and discovery rules as 
 ## Staging and production
 
 There are three build types and no product flavors. All use namespace
-`ee.movara.app`, version code 1 and base version name `1.0`.
+`ee.movara.app`, version code 2 and base version name `1.0`.
 
 | Variant | Application ID | Worker environment | HTTP BODY logging | Debuggable | `isMinifyEnabled` / `isShrinkResources` | Signing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -499,6 +499,32 @@ metadata requests. Its code has no account, list-storage or synchronization endp
 The user-facing [Privacy Policy](privacy-policy.md) describes these data practices
 and is linked from the About screen through `PRIVACY_POLICY_URL`. Update it whenever
 a change below alters what is stored, sent or retained.
+The [Terms of Service](terms-of-service.md), linked through `TERMS_OF_SERVICE_URL`,
+describe non-commercial use, TMDB data, third-party resources and service limitations.
+Update them when features, external services or bundled third-party resources change.
+The in-app Terms URL intentionally points to
+`https://github.com/gregoruu/MAD-2026-group/blob/main/docs/terms-of-service.md`,
+the public location after merging. **Remaining manual task for #134:** after the
+branch is merged, open this URL in a browser and from the About screen to verify
+that the published Terms load without authentication. Also open the Privacy Policy
+from About and confirm it still works. The UI test checks the requested URL
+with a fake URI handler; it does not verify the live document.
+
+The #134 review checked the Terms and About screen against the
+[TMDB API Terms of Use](https://www.themoviedb.org/api-terms-of-use) (last updated
+20 October 2023) and [TMDB's official FAQ](https://developer.themoviedb.org/docs/faq).
+About and the Terms reproduce the notice required by Section 3 of the API Terms.
+The FAQ shows an older, shorter notice; the API Terms are the binding licence
+agreement, so their wording is used. Non-commercial use, the ban on derivatives and
+sublicensing (Section 1) and TMDB's ownership of its content are reflected in the
+Terms. The bundled logo is displayed without tint or transformation, using
+`ContentScale.Fit` to preserve its proportions.
+
+**Known gap:** Section 1.C of the API Terms forbids caching TMDB information for
+longer than 6 months, but `tmdb_cache` entries currently never expire. This needs a
+separate fix. **Remaining manual task:** compare the bundled logo with an approved
+original on the [logos page](https://www.themoviedb.org/about/logos-attribution)
+in a browser before publication.
 
 Local persistence does not mean that no preference-related information leaves the
 device. Searches, movie IDs and discovery filters reach Cloudflare and then TMDB.
@@ -605,8 +631,7 @@ Choices that were not obvious, and what was rejected along the way, are recorded
 file at a time in [docs/decisions](decisions/README.md). Read the relevant decision
 alongside the current implementation before changing the thing it describes.
 
-[Decision 0001](decisions/0001-tmdb-api-key-in-the-client.md) and its index still describe
-the earlier client-side key and empty-backend design. That description no longer
-matches the implementation: the key now lives in the Worker secret, as documented
-above and in [api-docs.md](api-docs.md). The historical decision needs a separate
-update; its client-key assumptions should not be used as current setup instructions.
+[Decision 0001](decisions/0001-tmdb-api-key-in-the-client.md) and its index mark
+the earlier client-side key and empty-backend design as superseded. The historical
+rationale is retained; the current key lives in the Worker secret, as documented
+above and in [api-docs.md](api-docs.md). Use those current guides for setup.

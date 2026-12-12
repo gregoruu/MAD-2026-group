@@ -1,0 +1,20 @@
+{
+  "RecordedAtUTC": "2026-12-12T10:33:16Z",
+  "EvidenceSource": "Contributor supplied the Google Drive file link in chat and stated: Jagasin tiimikaaslaste kontodele.",
+  "BackupURL": "https://drive.google.com/file/d/1emqCsA0ZIxZel1B3aSvEVps_p2Q1_JzM/view?usp=sharing",
+  "DriveFileID": "1emqCsA0ZIxZel1B3aSvEVps_p2Q1_JzM",
+  "ResponsibleReleaseContributor": "Tiisler (#130 assignee / PR #146 author)",
+  "ExpectedArchiveFileName": "Movara-1.0-2-20261212T094659Z.zip",
+  "ExpectedArchiveBytes": 8519469,
+  "LocalArchiveSHA256": "43D45994D13A8E04F2D78D76D0E2E2595CE5CC2A5D062EFF2288D01343B0A0AC",
+  "SelectedApkSHA256": "3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED",
+  "SelectedMappingSHA256": "7FBC1B45A6976BF1DC467634348F3D278EAE346AD4985D55CEC5D428B6217D0A",
+  "ContributorConfirmedTeamAccountSharing": true,
+  "RemoteContentsAndPermissionsInspectedByAgent": false,
+  "RemoteDownloadHashVerificationPerformed": false,
+  "IndependentTeamRetrievalTestPerformed": false,
+  "CourseHandoffDecision": "Contributor explicitly chose Drive retention with team-account sharing and omitted independent download/hash checks. This limitation is accepted for course issue #130; omitted checks are not marked as passed.",
+  "SeparateKeystoreBackupConfirmed": false,
+  "KeystoreBackupNote": "Separate key backup has not been confirmed and is not asserted. The artifact ZIP does not contain signing keys or passwords.",
+  "RetentionNote": "Managed by the release contributor; no expiry date or separate retention guarantee was supplied."
+}

@@ -4,13 +4,15 @@
 
 **Issue:** [Verify Firebase Crashlytics #124](https://github.com/gregoruu/MAD-2026-group/issues/124)
 
-**Source baseline:** `9ce5e0b32c80f6b124b2d6174d6562c868d07ef5`, plus the [temporary test-button patch](evidence/crashlytics-124/test-code.patch).
+**Historical source baseline (2026-12-09):** `9ce5e0b32c80f6b124b2d6174d6562c868d07ef5`, plus the [temporary test-button patch](evidence/crashlytics-124/test-code.patch) for the temporary test APK.
 
-**Review follow-up:** 2026-12-11
+**Review follow-ups:** 2026-12-11 and 2026-12-12
 
-**Status:** Configuration and test-build deobfuscation verified. The 2026-12-09 candidate without the test button was built, installed, and tested with an ADB-induced crash; its exact mapping was uploaded and the Crashlytics reports backend returned HTTP 200. This is a verification candidate, not the confirmed submission artifact for #130. Console visibility, final-artifact verification and team backup/access confirmation remain pending; see [Handoff](#handoff).
+**Current selected candidate:** `ee.movara.app` **1.0 (2)** from `092ee1607d97c9455b693eb42dee3b20cccd836d`; APK SHA-256 `3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED`, mapping SHA-256 `7FBC1B45A6976BF1DC467634348F3D278EAE346AD4985D55CEC5D428B6217D0A`. The [#130 selection and verification report](release-candidate-130.md) is the authoritative current artifact record.
 
-## Results
+**Status:** The newer candidate includes current main application changes and replaces both older `1.0 (1)` candidates for submission selection. Its own signed build, exact mapping upload, installation, installed-hash checks, normal startup, browserless About-link checks, controlled crash and HTTP 200 transport evidence passed on 2026-12-12. Its Firebase Console event was confirmed from the contributor-supplied screenshot and specific event URL. The contributor also supplied a Google Drive artifact backup and confirmed team-account sharing; independent remote retrieval/hash checks were explicitly omitted for the course handoff. See [Handoff](#handoff). Earlier Console screenshots prove deobfuscation only for the historical temporary test APK, not for the selected candidate.
+
+## Historical results (2026-12-09 / 2026-12-11)
 
 | Check | Result | Evidence |
 | --- | --- | --- |
@@ -293,63 +295,90 @@ and does not by itself exercise deobfuscation of an app-defined crash frame.
 
 ## Handoff
 
-### Console confirmation (pending)
+### Current selected candidate (2026-12-12)
 
-HTTP 200 confirms transport acceptance, not Console visibility or readable stack
-frames. [Firebase's Android test guide](https://firebase.google.com/docs/crashlytics/android/test-implementation)
-also requires checking the test report in the Crashlytics dashboard. No candidate
-Console screenshot or event URL has been supplied, and this session has no
-authenticated Firebase Console tool.
+The single selected submission candidate is now **1.0 (2)**, APK SHA-256
+`3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED`.
+The [#130 report](release-candidate-130.md) records its source commit, exact
+mapping and identifiers, retained location, local archive and sign-off status.
+It supersedes the older `EF7A74...` and `39AE71...` candidates. Neither old APK's
+test evidence is counted as a pass for this new APK.
 
-For the 2026-12-09 candidate, locate `CrashedByAdbException` / `shell-induced crash`
-in the [release dashboard](https://console.firebase.google.com/project/movara-a9a67/crashlytics/app/android:ee.movara.app/issues),
-package `ee.movara.app`, version `1.0 (1)`, at `2026-12-09T17:22:39Z`
-(`19:22:39+02:00`). Correlate the event's mapping ID with
-`2ef12d31a98b24603a58276932e1d6f67fa072eb26138764240a626c653dc26a`.
-Record the issue/event URL, reviewer and inspection time, and attach screenshots
-of the event details and stack. Do not substitute the older `#124` test-button
-event. A framework-only ADB stack does not prove app-frame deobfuscation.
+Current exact-artifact evidence:
 
-### Local recovery and team backup (pending)
+- [Signed build and mapping upload](evidence/release-130/build-log.txt).
+- [Installed APK hash, version, non-debuggable flags and startup](evidence/release-130/installation-and-startup.txt).
+- [Updated About links without a browser](evidence/release-130/browserless-links.txt).
+- [Controlled crash, runtime mapping ID, restart and HTTP 200 transport](evidence/release-130/controlled-crash.txt).
+- [Unchanged installed APK identity after the crash](evidence/release-130/post-crash-identity.txt).
 
-At the 2026-12-11 follow-up, both documented local retention directories were
-empty. The 2026-12-09 candidate APK and mapping were found in Gradle's release
-outputs with SHA-256 values matching the table above and copied back to its
-ignored retention directory. This recovers the exact candidate pair locally;
-it does not establish a remote backup or team access. The earlier test-build
-pair remains unavailable in its documented directory.
+The crash occurred at **2026-12-12T10:00:09.416Z** (12:00:09.416
+Europe/Tallinn); device logcat uses `+0200`. It was
+`android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash`,
+report `6B1D1B1F002E00011A8EA13F9A63383B`. Runtime mapping resource ID
+`e950ba9fa63f4d10a27e059c5099e5cd` matched the selected APK. The reports
+backend returned HTTP 200 at 10:00:12.833 UTC. All checks used the retained APK,
+without adding a button or rebuilding it.
 
-Before final release sign-off, the #130 release owner must store the submission
-APK/AAB and exact `mapping.txt` together in a team-managed, access-restricted
-backup outside Gradle outputs and this workstation. Include source commit and
-any source diff, version/package, both SHA-256 hashes, mapping ID, build/signature
-verification, mapping-upload log and crash evidence. Keep signing keys and
-credentials separate. Record the following once verified:
+### Console confirmation (verified for the current candidate)
 
-| Backup confirmation | Status |
-| --- | --- |
-| Team-managed location / artifact link | PENDING |
-| Release owner and backup date | PENDING |
-| Team members with retrieval access | PENDING |
-| Independent download and matching APK/AAB + mapping SHA-256 hashes | PENDING |
-| Retention covering submission and subsequent crash investigation | PENDING |
+The contributor supplied the [specific Console event](https://console.firebase.google.com/project/movara-a9a67/crashlytics/app/android:ee.movara.app/issues/60b276352ba43b1763298aa997723cd1?time=7d&types=crash&versions=1.0%20(2);1.0%20(1)&sessionEventKey=6B1D1B1F002E00011A8EA13F9A63383B_2296800803233022346)
+and its event/stack screenshot. The assistant reviewed the supplied evidence at
+**2026-12-12T10:19:35Z**. The selected row shows **1.0 (2)**, Android **14**,
+**Sdk_gphone64_x86_64**, and **Dec 12, 2026, 12:00:09 PM**. The visible fatal
+exception is `CrashedByAdbException: shell-induced crash`, with top frame
+`ActivityThread.throwRemoteServiceException (ActivityThread.java:2090)`.
+The URL's event key contains report ID `6B1D1B1F002E00011A8EA13F9A63383B`,
+matching the selected candidate's runtime evidence exactly.
 
-### Final submission checklist (#130 and #124)
+See the [Console evidence record](evidence/release-130/console-confirmation.json)
+and [#130 runtime section](release-candidate-130.md#exact-apk-runtime-verification)
+for the event URL, displayed fields, evidence provenance and build correlation.
+The screenshot was supplied in chat; the repository contains the transcription
+and event link, not a copied image. This is a review of contributor-supplied
+Console evidence, not independent authenticated Console access by the agent.
+Its Android framework stack does not exercise app-frame deobfuscation, so no
+new app-frame deobfuscation result is claimed. The older test-button screenshot
+is not used as this candidate's Console evidence.
 
-- [ ] Select the submission artifact after the final application changes; record
-  source commit, version/package, APK/AAB SHA-256, mapping SHA-256 and mapping ID.
-- [ ] Preserve and upload that build's exact R8 mapping. For a new release build,
-  use `:app:assembleRelease -PuploadCrashlyticsMapping=true`; do not reuse the
-  earlier build's mapping or regenerate it separately for an existing APK.
-- [ ] Install the exact submission APK (or record the installed APKs derived from
-  the submission AAB), verify its identity, signature and non-debuggable state,
-  trigger a controlled crash and restart with connectivity without rebuilding.
-- [ ] Confirm the corresponding event in Console and attach event/stack evidence
-  with URL, timestamp and build correlation. Record app-frame deobfuscation only
-  when it has actually been observed for that build.
-- [ ] Complete the team backup and independent retrieval confirmation above.
+### Retention and team backup (contributor-confirmed)
 
-Any replacement artifact requires this checklist again with its own identifiers.
-The historical logs and screenshots remain evidence only for their recorded
-builds. Issue #124 remains incomplete until the final submission artifact's
-verification is recorded.
+On **2026-12-12**, the contributor supplied the [Google Drive artifact backup](https://drive.google.com/file/d/1emqCsA0ZIxZel1B3aSvEVps_p2Q1_JzM/view?usp=sharing)
+and confirmed sharing with teammates' Google accounts. The expected upload is
+`Movara-1.0-2-20261212T094659Z.zip`, containing the selected APK, exact mapping
+and archived verification evidence. See the [backup record](evidence/release-130/backup-confirmation.json)
+and [#130 retention section](release-candidate-130.md#retention-and-team-backup)
+for the responsible release contributor, confirmation date, link and local hashes.
+
+The contributor explicitly chose to omit independent remote download/hash checks
+for this course handoff. This report accepts the contributor's backup/access
+confirmation for the course artifact-retention task; no independent retrieval,
+remote-byte comparison or Drive permissions inspection is claimed. The existing
+local artifact and ZIP integrity checks remain separate evidence. A separate
+keystore backup has not been confirmed and is not asserted; signing keys and
+passwords are not in the artifact ZIP and should be retained separately.
+
+Historical recovery context is unchanged: at the 2026-12-11 follow-up both
+2026-12-09 retention directories were empty. The `39AE71...` APK and its exact
+mapping were recovered from Gradle outputs by matching their recorded hashes;
+the earlier temporary test-build pair remained unavailable. These observations
+explain the team-backup requirement; they do not change the new artifact identity.
+
+### Shared final submission checklist (#130 and #124)
+
+- [x] Select a candidate after current main application changes and record its
+  source commit, package/version, APK/mapping hashes and mapping identifiers.
+- [x] Retain and upload that build's exact R8 mapping.
+- [x] Install the exact selected APK, compare installed identity, verify signature
+  and non-debuggable state, startup and updated About behavior.
+- [x] Trigger a controlled crash and verify restart plus transport acceptance
+  without rebuilding or substituting the APK.
+- [x] Confirm the selected Console event from the contributor's screenshot/URL;
+  record displayed version/time, review provenance and report-ID correlation.
+- [x] Record contributor-confirmed Drive artifact backup and team access; explicitly document that independent retrieval/hash checks were omitted and separate key backup was not confirmed.
+
+The selected candidate's artifact verification and course backup record are
+complete within the explicitly accepted limits above. Normal PR review and
+approval are still required. A replacement APK requires its own mapping and
+verification again. Historical logs and screenshots remain evidence only for
+their recorded builds.

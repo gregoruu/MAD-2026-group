@@ -31,7 +31,7 @@
     <!-- TMDB attribution -->
     <string name="about_movie_data">MOVIE DATA</string>
     <string name="about_tmdb_logo_description">The Movie Database logo</string>
-    <string name="about_tmdb_notice">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="about_tmdb_notice">Movara uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</string>
     <string name="about_tmdb_source">Movie information and artwork are provided by The Movie Database.</string>
     <string name="about_tmdb_link">The Movie Database</string>
 
@@ -41,10 +41,15 @@
     <string name="about_privacy_link">Read the Privacy Policy</string>
     <string name="about_link_open_error">No app could open this link.</string>
 
+    <!-- Terms of Service -->
+    <string name="about_terms_title">TERMS OF SERVICE</string>
+    <string name="about_terms_summary">Movara is a free, non-commercial student project. Movie information comes from TMDB and may be incomplete or out of date. The app is provided as is, and your lists are stored only on this device.</string>
+    <string name="about_terms_link">Read the Terms of Service</string>
+
     <!-- Team members -->
     <string name="about_team_title">TEAM MEMBERS</string>
     <string name="about_team_marten">Marten Tiisler</string>
-    <string name="about_team_kristo">Kristo Kohtse</string>
+    <string name="about_team_kristo">Kristo Kontse</string>
     <string name="about_team_gregor">Gregor Uustalu</string>
     <string name="about_team_sander">Sander Zirel</string>
     <string name="about_team_anna">Anna Liisa Nurm</string>
