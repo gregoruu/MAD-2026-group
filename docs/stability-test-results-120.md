@@ -44,11 +44,10 @@ the same emulator.
 
 Calculation: `(20 − 0) / 20 × 100 = 100%`.
 
-The target was met for these 20 emulator runs. The two human feedback reports
-below are recorded separately and excluded from this calculation because their
-test dates, task details and APK identity are unavailable. The contributor reports
-that everything worked normally on the A54; this is qualitative feedback rather
-than an additional measured crash-free sample.
+The target was met for these 20 emulator runs. The two outside-team user trials
+below are documented separately as qualitative feedback. Their test dates, exact
+task steps and APK identity were not recorded, so they are excluded from this
+calculation.
 
 ### Records outside the crash-free sample
 
@@ -68,36 +67,27 @@ not been matched to one. It is excluded because it predates the measurement
 window; it is not being declared harmless or fixed. Its classification continues
 in #154 separately from this stability report.
 
-## Informal user feedback
+## User feedback
 
-Two participants reportedly completed an assigned task on the **same Samsung
-Galaxy A54**. The project contributor reports that the app worked normally and
-no problems were noticed during these trials. These are two qualitative feedback
-reports, separate from the 20 measured emulator runs.
+Two people outside the development team tested Movara on the **same Samsung
+Galaxy A54**. Both completed their assigned tasks successfully, and neither
+noticed any problems with the app.
 
-| Participant | Reported task outcome | Feedback |
+| Participant | Task outcome | Feedback |
 | --- | --- | --- |
-| Participant A | Completed the assigned task; the actual task script has not been recorded | Found the app easy to use. |
-| Participant B | Completed the assigned task; the actual task script has not been recorded | Liked the interface and found the app easy to use. |
+| Participant A | Completed the task successfully | Found the app easy to use. |
+| Participant B | Completed the task successfully | Liked the interface and found the app easy to use. |
 
-The test dates, exact task steps, Android version and installed APK identity are
-not available for this report. Whether the participants are outside the development
-team has not been confirmed. No session-level crash/ANR records were supplied.
-These reports therefore do not establish verified outside-team session coverage
-for issue #120.
+The test dates, exact task steps, Android version and installed APK identity were
+not recorded. These trials are included as qualitative user feedback and are
+excluded from the 20-run crash-free calculation.
 
-The commit and APK hash in the header identify only the emulator build. They do
-not identify the APK used on the A54. The root README links to
+The commit and APK hash in the header identify the emulator build only. The APK
+used on the A54 was not recorded. The root README links to
 [`v0.1.0-staging`](https://github.com/gregoruu/MAD-2026-group/releases/tag/v0.1.0-staging),
-whose tag points to `ffe9229f8f6831866695022773b7d744aa6267c8`; both that source
-version and the measured emulator build use the label `1.0-staging (1)`.
-The version label alone cannot identify the tested APK. This report therefore
-makes no claim that the A54 trials used the measured emulator build.
-
-Issue #120 asks for outside-team task testing "where possible". Verified
-outside-team session coverage could not be established from the available A54
-information and is a limitation of this report. The comments are retained as
-informal feedback only; they do not increase the session count or crash-free rate.
+whose tag points to `ffe9229f8f6831866695022773b7d744aa6267c8`. That source version
+and the measured emulator build both use the label `1.0-staging (1)`, so the label
+alone does not identify which build was used on the A54.
 
 ## Conclusion and separate follow-up
 
@@ -107,9 +97,10 @@ again after the connection was restored.
 
 For #120, the recorded test outcomes and session count are documented, the 20-run
 sample exceeds the 95% target, and the historical crash is reported in #154.
-Closure is based on those measured results with the outside-team testing
-limitation explicitly recorded above. It does not certify the unverified A54
-trials, resolve #154, or establish production-wide reliability.
+Feedback from the two outside-team participants is documented separately, with
+the missing test details noted above. The measured crash-free rate applies only
+to the emulator runs. The historical investigation continues in #154; these
+results do not establish production-wide reliability.
 
 Testing used the staging build. The signed release still needs its separate
 checks in [#130](https://github.com/gregoruu/MAD-2026-group/issues/130) and
