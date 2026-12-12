@@ -391,7 +391,7 @@ can remain available. Home uses the same proxy endpoints and discovery rules as 
 ## Staging and production
 
 There are three build types and no product flavors. All use namespace
-`ee.movara.app`, version code 1 and base version name `1.0`.
+`ee.movara.app`, version code 2 and base version name `1.0`.
 
 | Variant | Application ID | Worker environment | HTTP BODY logging | Debuggable | `isMinifyEnabled` / `isShrinkResources` | Signing |
 | --- | --- | --- | --- | --- | --- | --- |
