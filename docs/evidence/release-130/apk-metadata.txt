@@ -1,0 +1,31 @@
+Command: $ErrorActionPreference = 'Stop'
+$releaseManifest = & 'D:/Android/Sdk/build-tools/36.0.0/aapt2.exe' dump xmltree 'D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z/app-release.apk' --file AndroidManifest.xml
+if ($LASTEXITCODE -ne 0) { throw 'APK manifest analysis failed.' }
+$releaseManifestText = $releaseManifest -join "`n"
+if ($releaseManifestText -match 'debuggable[^\r\n]*=true') { throw 'Candidate is debuggable.' }
+if ($releaseManifestText -notmatch 'versionCode[^\r\n]*=2') { throw 'Wrong candidate version code.' }
+$releaseManifest | Select-String -Pattern 'versionCode|versionName|package=|minSdkVersion|targetSdkVersion|debuggable|firebase_crashlytics_collection_enabled' -Context 0,1
+& 'D:/Android/Sdk/build-tools/36.0.0/aapt2.exe' dump resources 'D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z/app-release.apk' | Select-String -Pattern 'string/com.google.firebase.crashlytics.mapping_file_id|string/google_app_id' -Context 0,2
+Exit code: 0
+Manifest has no android:debuggable attribute (Android default: false).
+
+>     A: http://schemas.android.com/apk/res/android:versionCode(0x0101021b)=2
+>     A: http://schemas.android.com/apk/res/android:versionName(0x0101021c)="1.0" (Raw: "1.0")
+      A: http://schemas.android.com/apk/res/android:compileSdkVersion(0x01010572)=37
+>     A: http://schemas.android.com/apk/res/android:compileSdkVersionCodename(0x01010573)="17" (Raw: "17")
+>     A: package="ee.movara.app" (Raw: "ee.movara.app")
+>     A: platformBuildVersionCode=37
+>     A: platformBuildVersionName=17
+        E: uses-sdk (line=7)
+>         A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=26
+>         A: http://schemas.android.com/apk/res/android:targetSdkVersion(0x01010270)=37
+        E: uses-permission (line=12)
+>             A: http://schemas.android.com/apk/res/android:name(0x01010003)="firebase_crashlytics_collection_enabled" (Raw:
+"firebase_crashlytics_collection_enabled")
+              A: http://schemas.android.com/apk/res/android:value(0x01010024)=true
+>     resource 0x7f0b0032 string/com.google.firebase.crashlytics.mapping_file_id
+        () "e950ba9fa63f4d10a27e059c5099e5cd"
+      resource 0x7f0b0033 string/com.google.firebase.crashlytics.version_control_info
+>     resource 0x7f0b003b string/google_app_id
+        () "1:72438534184:android:ca3f5e5d9acbca3df9e51d"
+      resource 0x7f0b003d string/google_storage_bucket

@@ -1,0 +1,25 @@
+﻿Final candidate controlled crash and transport verification
+Host recorded: 2026-12-09T19:24:25.7462990+02:00
+Device log start: 12-09 17:22:39.000
+Package: ee.movara.app; version 1.0 (1); Pixel_6 Android 14 / API 34
+Command: adb -s emulator-5554 shell am crash --user 0 ee.movara.app
+The test used the installed final candidate without adding code or rebuilding.
+The server HTTP 200 confirms transport acceptance; final-event Console visibility was not inspected by the agent.
+
+12-09 17:22:39.743 18553 18553 E AndroidRuntime: FATAL EXCEPTION: main
+12-09 17:22:39.743 18553 18553 E AndroidRuntime: Process: ee.movara.app, PID: 18553
+12-09 17:22:39.743 18553 18553 E AndroidRuntime: android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash
+12-09 17:22:39.746 18553 18553 D FirebaseCrashlytics: Handling uncaught exception "android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash" from thread main
+12-09 17:22:39.847 18553 18581 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled manifest flag.
+12-09 17:22:39.854 18553 18581 D FirebaseCrashlytics: Sending report through Google DataTransport: 6B198CCB00B100014879D1E623527A49
+12-09 17:22:39.975 18553 18580 D FirebaseCrashlytics: Crashlytics report successfully enqueued to DataTransport: 6B198CCB00B100014879D1E623527A49
+12-09 17:22:39.979 18553 18553 D FirebaseCrashlytics: Completed exception processing. Invoking default exception handler.
+12-09 17:22:41.619 18713 18713 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for ee.movara.app
+12-09 17:22:41.644 18713 18713 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled manifest flag.
+12-09 17:22:41.719 18713 18735 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled manifest flag.
+12-09 17:22:41.721 18713 18734 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled manifest flag.
+12-09 17:22:41.796 18713 18733 I TRuntime.CctTransportBackend: Making request to: https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-09 17:22:44.696 18713 18733 I TRuntime.CctTransportBackend: Status Code: 200
+12-09 17:23:02.104 18713 18735 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled manifest flag.
+12-09 17:23:02.113 18713 18735 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled manifest flag.
+12-09 17:24:09.665 18713 18733 I TRuntime.CctTransportBackend: Status Code: 200

@@ -1,0 +1,107 @@
+Selected APK: 3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED
+Package/version: ee.movara.app / 1.0 (2)
+Crash: android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash
+Crash time: 2026-12-12T10:00:09.416Z (12:00:09.416 Europe/Tallinn).
+Device logcat offset was +0200, as verified below.
+Crash process PID 6798 was followed by automatic restart PID 6890; an explicit subsequent cold restart also succeeded.
+Crashlytics report: 6B1D1B1F002E00011A8EA13F9A63383B
+Runtime mapping resource ID: e950ba9fa63f4d10a27e059c5099e5cd, matching the retained APK.
+The backend returned HTTP 200 after queuing the crash report. This confirms transport acceptance, not independent Console visibility or app-frame deobfuscation.
+No APK rebuild or temporary test button was used.
+
+Command:
+adb -s emulator-5556 shell setprop log.tag.FirebaseCrashlytics DEBUG
+adb -s emulator-5556 shell setprop log.tag.TRuntime.CctTransportBackend DEBUG
+adb -s emulator-5556 logcat -c
+adb -s emulator-5556 shell am force-stop ee.movara.app
+adb -s emulator-5556 shell am start -W -n ee.movara.app/.MainActivity
+adb -s emulator-5556 shell date -u +%Y-%m-%dT%H:%M:%SZ
+adb -s emulator-5556 shell pidof ee.movara.app
+Exit code: 0
+Output:
+Starting: Intent { cmp=ee.movara.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: ee.movara.app/.MainActivity
+TotalTime: 563
+WaitTime: 572
+Complete
+2026-12-12T09:59:59Z
+6798
+
+Command:
+[pscustomobject]@{ RecordedUTC = [DateTime]::UtcNow.ToString('o'); SelectedVersion = '1.0 (2)'; SelectedApkSHA256 = '3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED'; Action = 'ADB-induced crash of installed selected APK without rebuild' } | ConvertTo-Json
+adb -s emulator-5556 shell am crash --user 0 ee.movara.app
+Exit code: 0
+Output:
+{
+    "RecordedUTC":  "2026-12-12T10:00:10.2725679Z",
+    "SelectedVersion":  "1.0 (2)",
+    "SelectedApkSHA256":  "3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED",
+    "Action":  "ADB-induced crash of installed selected APK without rebuild"
+}
+
+Command:
+adb -s emulator-5556 shell date +%z
+adb -s emulator-5556 shell date -u +%Y-%m-%dT%H:%M:%SZ
+adb -s emulator-5556 shell am force-stop ee.movara.app
+adb -s emulator-5556 shell am start -W -n ee.movara.app/.MainActivity
+adb -s emulator-5556 logcat -d -v threadtime -s FirebaseCrashlytics:D AndroidRuntime:E TRuntime.CctTransportBackend:D | Select-String -Pattern 'FATAL EXCEPTION|Process: ee.movara|CrashedByAdb|Handling uncaught|automatic data collection ENABLED|Sending report through|successfully enqueued|Completed exception processing|Initializing Firebase Crashlytics|Making request to: https://crashlyticsreports|Status Code:|Mapping file ID'
+Exit code: 0
+Output:
++0200
+2026-12-12T10:01:41Z
+Starting: Intent { cmp=ee.movara.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: ee.movara.app/.MainActivity
+TotalTime: 313
+WaitTime: 316
+Complete
+
+12-12 11:59:59.029  6798  6798 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for ee.movara.app
+12-12 11:59:59.039  6798  6798 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 11:59:59.041  6798  6798 D FirebaseCrashlytics: Mapping file ID is: e950ba9fa63f4d10a27e059c5099e5cd
+12-12 11:59:59.052  6798  6829 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 11:59:59.076  6798  6830 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 11:59:59.131  6798  6831 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 11:59:59.133  6798  6831 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:00:09.416  6798  6798 E AndroidRuntime: FATAL EXCEPTION: main
+12-12 12:00:09.416  6798  6798 E AndroidRuntime: Process: ee.movara.app, PID: 6798
+12-12 12:00:09.416  6798  6798 E AndroidRuntime: android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash
+12-12 12:00:09.418  6798  6798 D FirebaseCrashlytics: Handling uncaught exception "android.app.RemoteServiceException$CrashedByAdbException:
+shell-induced crash" from thread main
+12-12 12:00:09.445  6798  6828 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:00:09.451  6798  6828 D FirebaseCrashlytics: Sending report through Google DataTransport: 6B1D1B1F002E00011A8EA13F9A63383B
+12-12 12:00:09.478  6798  6830 D FirebaseCrashlytics: Crashlytics report successfully enqueued to DataTransport: 6B1D1B1F002E00011A8EA13F9A63383B
+12-12 12:00:09.479  6798  6798 D FirebaseCrashlytics: Completed exception processing. Invoking default exception handler.
+12-12 12:00:10.577  6890  6890 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for ee.movara.app
+12-12 12:00:10.578  6890  6890 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:00:10.580  6890  6890 D FirebaseCrashlytics: Mapping file ID is: e950ba9fa63f4d10a27e059c5099e5cd
+12-12 12:00:10.588  6890  6910 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:00:10.596  6890  6911 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:00:10.617  6890  6908 I TRuntime.CctTransportBackend: Making request to:
+https://crashlyticsreports-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-12 12:00:12.833  6890  6908 I TRuntime.CctTransportBackend: Status Code: 200
+12-12 12:01:06.659  6890  6908 I TRuntime.CctTransportBackend: Status Code: 200
+12-12 12:01:42.078  6956  6956 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for ee.movara.app
+12-12 12:01:42.080  6956  6956 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:01:42.082  6956  6956 D FirebaseCrashlytics: Mapping file ID is: e950ba9fa63f4d10a27e059c5099e5cd
+12-12 12:01:42.092  6956  6977 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:01:42.102  6956  6976 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:01:42.150  6956  6976 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.
+12-12 12:01:42.152  6956  6976 D FirebaseCrashlytics: Crashlytics automatic data collection ENABLED by firebase_crashlytics_collection_enabled
+manifest flag.

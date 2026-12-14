@@ -1,0 +1,7 @@
+﻿# compiler: R8
+# compiler_version: 9.1.31
+# min_api: 26
+# common_typos_disable
+# {"id":"com.android.tools.r8.mapping","version":"2.2"}
+# pg_map_id: 2ef12d31a98b24603a58276932e1d6f67fa072eb26138764240a626c653dc26a
+# pg_map_hash: SHA-256 d45c9982e911dbc9097bb42b735199bacca428b329d7a01c882c1ec446c39ad6

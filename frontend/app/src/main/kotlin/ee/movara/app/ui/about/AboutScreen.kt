@@ -1,6 +1,7 @@
 
 package ee.movara.app.ui.about
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,7 +23,16 @@ import ee.movara.app.R
 import ee.movara.app.ui.layout.LocalScreenLayout
 import ee.movara.app.ui.theme.*
 
-//Displays information about Movara, team members, TMDB attribution and third-party licenses.
+//Displays information about Movara, TMDB attribution, the Privacy Policy and Terms of Service,
+//team members and third-party licenses.
+
+// Public copy of docs/privacy-policy.md on the main branch.
+internal const val PRIVACY_POLICY_URL =
+    "https://github.com/gregoruu/MAD-2026-group/blob/main/docs/privacy-policy.md"
+
+// Public copy of docs/terms-of-service.md on the main branch.
+internal const val TERMS_OF_SERVICE_URL =
+    "https://github.com/gregoruu/MAD-2026-group/blob/main/docs/terms-of-service.md"
 
 @Composable
 fun AboutScreen(
@@ -132,6 +143,46 @@ fun AboutScreen(
         CreditLink(
             label = stringResource(R.string.about_tmdb_link),
             url = "https://www.themoviedb.org"
+        )
+
+        SectionDivider()
+
+        // Privacy Policy, also required for the Play Store listing.
+        SectionTitle(
+            stringResource(R.string.about_privacy_title)
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Text(
+            text = stringResource(R.string.about_privacy_summary),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MovaraTextSecondary
+        )
+
+        CreditLink(
+            label = stringResource(R.string.about_privacy_link),
+            url = PRIVACY_POLICY_URL
+        )
+
+        SectionDivider()
+
+        // Terms of Service: non-commercial use, TMDB data and service limitations.
+        SectionTitle(
+            stringResource(R.string.about_terms_title)
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Text(
+            text = stringResource(R.string.about_terms_summary),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MovaraTextSecondary
+        )
+
+        CreditLink(
+            label = stringResource(R.string.about_terms_link),
+            url = TERMS_OF_SERVICE_URL
         )
 
         SectionDivider()
@@ -286,13 +337,19 @@ private fun CreditLink(
     url: String
 ) {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    val linkOpenError = stringResource(R.string.about_link_open_error)
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable {
-                uriHandler.openUri(url)
+                try {
+                    uriHandler.openUri(url)
+                } catch (_: IllegalArgumentException) {
+                    Toast.makeText(context, linkOpenError, Toast.LENGTH_SHORT).show()
+                }
             },
         contentAlignment = Alignment.CenterStart
     ) {

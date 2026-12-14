@@ -1,0 +1,25 @@
+﻿Reusing configuration cache.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:injectCrashlyticsVersionControlInfoStaging UP-TO-DATE
+> Task :app:injectCrashlyticsVersionControlInfoDebug UP-TO-DATE
+> Task :app:processStagingGoogleServices UP-TO-DATE
+> Task :app:processReleaseGoogleServices UP-TO-DATE
+> Task :app:processDebugGoogleServices UP-TO-DATE
+> Task :app:preStagingBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:injectCrashlyticsMappingFileIdDebug UP-TO-DATE
+> Task :app:extractReleaseVersionControlInfo UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:injectCrashlyticsVersionControlInfoRelease UP-TO-DATE
+> Task :app:injectCrashlyticsMappingFileIdStaging
+> Task :app:extractDeepLinksStaging UP-TO-DATE
+> Task :app:injectCrashlyticsMappingFileIdRelease
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processStagingMainManifest UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+
+BUILD SUCCESSFUL in 1s
+16 actionable tasks: 2 executed, 14 up-to-date
+Configuration cache entry reused.

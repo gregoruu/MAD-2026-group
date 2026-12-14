@@ -1,0 +1,97 @@
+Source commit: 092ee1607d97c9455b693eb42dee3b20cccd836d
+Main baseline: ee60c920b422a32a027dfab4381049af09c3a22b
+Command: .\gradlew.bat :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease -PuploadCrashlyticsMapping=true --console=plain
+Exit code: 0
+
+Calculating task graph as configuration cache cannot be reused because JVM has changed.
+
+> Configure project :app
+WARNING: BuildType 'staging' is both debuggable and has 'isMinifyEnabled' set to true.
+All code optimizations and obfuscation are disabled for debuggable builds.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:checkReleaseSigning
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:processReleaseGoogleServices UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests
+
+
+> Task :app:generateReleaseResources
+> Task :app:validateSigningRelease UP-TO-DATE
+> Task :app:writeReleaseAppMetadata UP-TO-DATE
+> Task :app:sdkReleaseDependencyData UP-TO-DATE
+> Task :app:generateReleaseBuildConfig
+> Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:injectCrashlyticsMappingFileIdRelease
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:injectCrashlyticsVersionControlInfoRelease
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:packageReleaseResources
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:compressReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs UP-TO-DATE
+> Task :app:stripReleaseDebugSymbols UP-TO-DATE
+> Task :app:extractReleaseNativeSymbolTables UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:processReleaseNavigationResources
+> Task :app:compileReleaseNavigationResources UP-TO-DATE
+> Task :app:mergeReleaseArtProfile UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:parseReleaseLocalResources
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:generateReleaseRFile
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseResources
+> Task :app:kspReleaseKotlin
+> Task :app:processReleaseResources
+> Task :app:compileReleaseKotlin
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:mergeReleaseJavaResource UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:kspReleaseUnitTestKotlin
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:generateReleaseUnitTestLintModel
+> Task :app:generateReleaseLintReportModel
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+> Task :app:testReleaseUnitTest
+> Task :app:lintAnalyzeRelease
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintAnalyzeReleaseUnitTest
+> Task :app:minifyReleaseWithR8
+> Task :app:lintVitalReportRelease SKIPPED
+> Task :app:lintVitalRelease SKIPPED
+
+> Task :app:lintReportRelease
+Wrote HTML report to file:///D:/Android/Projects/MAD-2026-group/frontend/app/build/reports/lint-results-release.html
+
+> Task :app:lintRelease
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:mergeReleaseComposeMapping
+> Task :app:optimizeReleaseResources
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:assembleRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:uploadCrashlyticsMappingFileRelease
+
+BUILD SUCCESSFUL in 2m 16s
+69 actionable tasks: 44 executed, 25 up-to-date
+Configuration cache entry stored.

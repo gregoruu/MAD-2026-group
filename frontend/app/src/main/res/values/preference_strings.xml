@@ -31,7 +31,7 @@
     <string name="quiz_rating_note">TMDB ratings reflect community votes, not your personal rating. A higher minimum can mean fewer recommendations.</string>
     <string name="quiz_summary">Your starting point</string>
     <string name="quiz_summary_counts">Genres: %1$d · Favourite films: %2$d</string>
-    <string name="quiz_local_note">Your preferences stay on this device. They do not change your movie lists.</string>
+    <string name="quiz_local_note">Your profile is saved on this device. Selected preferences are sent to request recommendations. Your movie lists are unchanged.</string>
     <string name="quiz_retry">Try again</string>
     <string name="quiz_profile_loading">Loading your preferences…</string>
     <string name="quiz_profile_error">Could not load your preferences. Try again or continue for now.</string>

@@ -24,3 +24,6 @@ local.properties
 service-account*.json
 *-firebase-adminsdk-*.json
 /.worktrees/
+
+# Locally retained APKs and R8 mappings for release verification.
+/.artifacts/crashlytics-124/

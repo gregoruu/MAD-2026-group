@@ -1,0 +1,26 @@
+Command: & 'D:/Android/Sdk/build-tools/36.0.0/apksigner.bat' verify --verbose --print-certs 'D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z/app-release.apk'
+Exit code: 0
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/D:/Android/Sdk/build-tools/36.0.
+0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: L=EE, CN=Marten Tiisler
+Signer #1 certificate SHA-256 digest: 6dbdbf06451128173b1de525b1675385eb6b6dd7958ca0a8eee5eab910d0e920
+Signer #1 certificate SHA-1 digest: ae40101bc97428360c3945ac3f9d2052ea3ec3d4
+Signer #1 certificate MD5 digest: e9c988425be3af588d920a9c058b264a
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: fa7961ef1878f18d9fa44e6654e9c64e380aa4986a0849159df611ebc8736529
+Signer #1 public key SHA-1 digest: dac5cc8170d85ca70bbd60d0995f1d2812a1e735
+Signer #1 public key MD5 digest: b7bd74f808e93de4b4d8d6a1ae5ac8b1

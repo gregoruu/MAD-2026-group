@@ -1,0 +1,1 @@
+﻿Temporary #124 test button and crash message are absent from all APK DEX files.

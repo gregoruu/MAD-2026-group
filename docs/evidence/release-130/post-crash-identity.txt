@@ -1,0 +1,19 @@
+Installed APK was hashed again after the controlled crash and restart.
+Command:
+$ErrorActionPreference = 'Stop'
+$rcInstalledLine = (& adb -s emulator-5556 shell pm path ee.movara.app | Select-Object -First 1).Trim()
+$rcInstalledPath = $rcInstalledLine.Substring(8)
+if ($rcInstalledPath -notmatch '^/data/app/[A-Za-z0-9_~./+=-]+/base\.apk$') { throw 'Unexpected installed APK path.' }
+$rcInstalledDigest = (& adb -s emulator-5556 shell sha256sum $rcInstalledPath).Split(' ')[0].ToUpperInvariant()
+if ($rcInstalledDigest -ne '3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED') { throw 'Post-crash APK differs from selected artifact.' }
+[pscustomobject]@{ RecordedUTC = [DateTime]::UtcNow.ToString('o'); InstalledApkSHA256AfterCrash = $rcInstalledDigest; MatchesSelectedArtifact = $true; AppPidAfterExplicitRestart = ((& adb -s emulator-5556 shell pidof ee.movara.app) -join '').Trim() } | ConvertTo-Json
+adb -s emulator-5556 shell setprop log.tag.FirebaseCrashlytics INFO
+adb -s emulator-5556 shell setprop log.tag.TRuntime.CctTransportBackend INFO
+Exit code: 0
+Output:
+{
+    "RecordedUTC":  "2026-12-12T10:02:09.5709270Z",
+    "InstalledApkSHA256AfterCrash":  "3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED",
+    "MatchesSelectedArtifact":  true,
+    "AppPidAfterExplicitRestart":  "6956"
+}

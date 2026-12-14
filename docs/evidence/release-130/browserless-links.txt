@@ -1,0 +1,45 @@
+Selected APK: 3049E56DD838826847E2B15E47AA2ED47223C47E97AC27C87A2C9D0152AF13ED
+Actual selected release APK; no debug build or stub UriHandler was installed.
+
+Command:
+$rcBeforeLinkPid = ((& adb -s emulator-5556 shell pidof ee.movara.app) -join '').Trim()
+& adb -s emulator-5556 shell pm disable-user --user 0 com.android.chrome
+& adb -s emulator-5556 shell cmd package resolve-activity --brief -a android.intent.action.VIEW -d https://github.com/gregoruu/MAD-2026-group/blob/main/docs/privacy-policy.md
+[pscustomobject]@{ RecordedUTC = [DateTime]::UtcNow.ToString('o'); AppPidBeforeLinkChecks = $rcBeforeLinkPid; Scope = 'Isolated temporary emulator data image only' } | ConvertTo-Json
+Exit code: 0
+Output:
+Package com.android.chrome new state: disabled-user
+No activity found
+{
+    "RecordedUTC":  "2026-12-12T09:57:36.4745734Z",
+    "AppPidBeforeLinkChecks":  "5239",
+    "Scope":  "Isolated temporary emulator data image only"
+}
+
+UI interactions on the isolated emulator:
+1. Tapped Read the Privacy Policy at (520, 2248); UI hierarchy still showed About and ee.movara.app.MainActivity.
+2. Tapped The Movie Database at (400, 1568); UI hierarchy still showed About and ee.movara.app.MainActivity.
+3. Scrolled the About view slowly from (923, 2040) to (923, 1040), 650 ms.
+4. Tapped Read the Terms of Service at (530, 1657); UI hierarchy still showed the Privacy/Terms sections and ee.movara.app.MainActivity.
+The UI hierarchy was inspected after each interaction. Before/after process IDs matched. Chrome was re-enabled afterwards.
+
+Command:
+$rcAfterLinkPid = ((& adb -s emulator-5556 shell pidof ee.movara.app) -join '').Trim()
+if ($rcAfterLinkPid -ne '5239') { throw 'App process changed during browserless link checks.' }
+[pscustomobject]@{ RecordedUTC = [DateTime]::UtcNow.ToString('o'); AppPidBefore = '5239'; AppPidAfter = $rcAfterLinkPid; PrivacyPolicyLink = 'Tapped without browser; app stayed in About'; TmdbCreditLink = 'Tapped without browser; app stayed in About'; TermsLink = 'Tapped without browser; app stayed in About'; ProcessUnchanged = $true } | ConvertTo-Json
+& adb -s emulator-5556 shell pm enable --user 0 com.android.chrome
+& adb -s emulator-5556 shell cmd package resolve-activity --brief -a android.intent.action.VIEW -d https://github.com/gregoruu/MAD-2026-group/blob/main/docs/privacy-policy.md
+Exit code: 0
+Output:
+{
+    "RecordedUTC":  "2026-12-12T09:59:31.7947885Z",
+    "AppPidBefore":  "5239",
+    "AppPidAfter":  "5239",
+    "PrivacyPolicyLink":  "Tapped without browser; app stayed in About",
+    "TmdbCreditLink":  "Tapped without browser; app stayed in About",
+    "TermsLink":  "Tapped without browser; app stayed in About",
+    "ProcessUnchanged":  true
+}
+Package com.android.chrome new state: enabled
+priority=0 preferredOrder=0 match=0x208000 specificIndex=-1 isDefault=true
+com.android.chrome/com.google.android.apps.chrome.IntentDispatcher

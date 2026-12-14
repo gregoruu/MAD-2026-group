@@ -6,6 +6,10 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -36,6 +40,8 @@ class MoviePreferenceQuizScreenTest {
     compose.onNodeWithText("Comedy").assertIsNotEnabled()
     compose.onNodeWithText("Action").performClick()
     compose.runOnIdle { assertEquals(28, changed) }
+    compose.onNode(hasScrollToIndexAction())
+      .performScrollToNode(hasText("No preference"))
     compose.onNodeWithText("No preference").performClick()
     compose.runOnIdle { assertTrue(cleared) }
   }
@@ -60,6 +66,9 @@ class MoviePreferenceQuizScreenTest {
     }
     compose.onNodeWithContentDescription("Remove The Matrix from favourites").performClick()
     compose.runOnIdle { assertEquals(603, removed) }
+    compose.onNode(hasScrollToIndexAction() and
+      SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+      .performScrollToNode(hasText("The Matrix") and isToggleable())
     compose.onNode(hasText("The Matrix") and isToggleable()).performClick()
     compose.runOnIdle { assertEquals(603, selected) }
   }
@@ -133,6 +142,9 @@ class MoviePreferenceQuizScreenTest {
         )
       }
     }
+    compose.onNode(hasScrollToIndexAction() and
+      SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+      .performScrollToNode(hasText("Try again"))
     compose.onNodeWithText("Try again").performClick()
     compose.onNodeWithText("Continue").assertIsEnabled().performClick()
     compose.runOnIdle {

@@ -1,0 +1,23 @@
+{
+  "RecordedUTC": "2026-12-12T10:06:52.9464371Z",
+  "ArchivePath": "D:/Android/Movara-releases/Movara-1.0-2-20261212T094659Z.zip",
+  "ArchiveBytes": 8519469,
+  "ArchiveSHA256": "43D45994D13A8E04F2D78D76D0E2E2595CE5CC2A5D062EFF2288D01343B0A0AC",
+  "ApkAndMappingEntriesMatchSelectedArtifact": true,
+  "Entries": [
+    "verification-evidence\\about-privacy.png",
+    "verification-evidence\\about-terms.png",
+    "verification-evidence\\apk-metadata.txt",
+    "verification-evidence\\artifact-identity.json",
+    "verification-evidence\\browserless-links.txt",
+    "verification-evidence\\build-log.txt",
+    "verification-evidence\\controlled-crash.txt",
+    "verification-evidence\\installation-and-startup.txt",
+    "verification-evidence\\mapping-header.txt",
+    "verification-evidence\\post-crash-identity.txt",
+    "verification-evidence\\post-crash-startup.png",
+    "verification-evidence\\signature-verification.txt",
+    "app-release.apk",
+    "mapping.txt"
+  ]
+}
