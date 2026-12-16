@@ -1,6 +1,6 @@
 # Decision 2: No product analytics; quality is monitored with Crashlytics and testing
 
-**Status:** accepted, approved by the instructor (see [Approval](#approval))
+**Status:** accepted, approved by the instructor on 2026-12-16
 **Date:** 2026-12-10, revised 2026-12-11, accepted 2026-12-16
 **Related issues:** #125 (this decision), #49 and #124 (Crashlytics), #120 (stability
 testing), #121 (automated tests), #133 (privacy policy)
@@ -11,8 +11,7 @@ Issue #125 asks how Movara measures or monitors application quality while respec
 user privacy, and whether to add analytics or use a privacy-conscious alternative.
 Stage 4 of the course asks teams to "set up analytics and crash reporting, or document
 an approved privacy-conscious alternative". Movara sets up crash reporting but replaces
-usage analytics with the alternative below, so this decision needed instructor approval,
-which was given (see [Approval](#approval)).
+usage analytics with the alternative below, which the instructor approved.
 
 The current setup, reviewed for this decision:
 
@@ -99,25 +98,6 @@ present, and limited to diagnostic data.
   retention policy to define, for information the team does not need.
 - **Removing Crashlytics as well.** Would leave no visibility into crashes on testers'
   devices after the app leaves the team's emulators.
-
-## Approval
-
-The Stage 4 requirement accepts an alternative to analytics only if it is approved.
-Adding no new data collection does not replace that approval.
-
-- **Requested:** 2026-12-11, by message to the instructor. The question asked was:
-  "For Stage 4 we set up Crashlytics but didn't add usage analytics. We track app
-  quality through crash reports and testing instead. Is that okay as a
-  privacy-conscious alternative?"
-- **Approved by:** Shan Wu (instructor). Reply recorded on 2026-12-16.
-- **Reply:** "Yes, you have the freedom to design your app as long as you are able to
-  justify the decisions made."
-
-The approval depends on the team being able to justify the decision. The justification
-is in [Why](#why) and [Rejected alternatives](#rejected-alternatives), and the
-[quality targets](#quality-targets) and their evidence show that quality is monitored.
-If those targets or the data flows described here change, this decision must be
-revised.
 
 ## Consequences
 
