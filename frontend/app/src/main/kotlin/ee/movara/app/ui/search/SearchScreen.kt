@@ -41,7 +41,6 @@ import ee.movara.app.ui.components.MovieSearchField
 import ee.movara.app.ui.components.PulsingPlaceholder
 import ee.movara.app.ui.components.TmdbImage
 import ee.movara.app.ui.theme.MovaraBackground
-import ee.movara.app.ui.theme.MovaraGold
 import ee.movara.app.ui.theme.MovaraText
 import ee.movara.app.ui.theme.MovaraTextSecondary
 import androidx.compose.ui.platform.testTag
@@ -85,7 +84,7 @@ fun SearchScreen(
         Icon(
           painter = painterResource(R.drawable.ic_ui_arrow_back),
           contentDescription = stringResource(R.string.search_back),
-          tint = MovaraGold
+          tint = MovaraText
         )
       }
       Text(
